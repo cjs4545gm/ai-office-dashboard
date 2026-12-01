@@ -894,6 +894,7 @@
   <div class="tab-nav">
     <button class="tab-btn active" type="button" data-tab="live" aria-current="page">라이브 오피스</button>
     <button class="tab-btn" type="button" data-tab="dashboard">대시보드</button>
+    <button class="tab-btn" type="button" data-tab="risk">리스크</button>
     <button class="tab-btn" type="button" data-tab="ai-chat" id="ai-chat-tab-btn">AI 채팅</button>
     <button class="tab-btn" type="button" data-tab="analysis">종목 분석</button>
     <button class="tab-btn" type="button" data-tab="live-prices">시세</button>
@@ -940,10 +941,6 @@
         <h2>최근 완료</h2>
         <div id="tasks-done"><div class="panel-empty">완료 기록 없음</div></div>
       </div>
-      <div class="side-panel">
-        <h2>경보 감지</h2>
-        <div id="priority-alerts-live"><div class="panel-empty">현재 우선 확인 필요 종목 없음</div></div>
-      </div>
       <div class="side-panel log-panel">
         <h2>활동 로그</h2>
         <div class="log-list" id="log-list"><div class="log-empty">아직 기록 없음</div></div>
@@ -951,10 +948,6 @@
     </div>
   </div>
 
-  <div class="strategy-panel-full">
-    <div class="dept-head"><h2>경보 피드</h2><span class="dept-desc">카이·노바·제이드 — 포트폴리오·리스크 본부가 낸 경보 전체(제이드 교차확인 전 원본), 새 경보가 뜨면 자동으로 추가됩니다</span></div>
-    <div id="risk-alerts"><div class="panel-empty">현재 감지된 경보 없음</div></div>
-  </div>
   </div>
   </div>
 
@@ -965,20 +958,8 @@
         <h2>오늘의 매수/매도 가이드</h2>
         <div id="trader-calls"><div class="panel-empty">오늘 확정된 콜 없음</div></div>
       </div>
-      <div class="side-panel">
-        <h2>우선 확인</h2>
-        <div id="priority-alerts"><div class="panel-empty">현재 우선 확인 필요 종목 없음</div></div>
-      </div>
     </div>
     <div class="sidebar">
-      <div class="side-panel">
-        <h2>CPI/PPI (노바)</h2>
-        <div id="macro-cpi-ppi"><div class="panel-empty">아직 수집된 데이터 없음</div></div>
-      </div>
-      <div class="side-panel">
-        <h2>FOMC 캘린더 (캘리)</h2>
-        <div id="fomc-calendar"><div class="panel-empty">아직 확인된 일정 없음</div></div>
-      </div>
       <div class="side-panel">
         <h2>오늘의 추천 영상</h2>
         <div id="youtube-pick"><div class="panel-empty">아직 선정된 영상 없음</div></div>
@@ -997,6 +978,53 @@
   </div>
 
   <!-- 2026-10-14 조직개편: 옛 7개 부서 Obsidian 노트 링크(dept-links)는 4본부 체계와 맞지 않아 제거 -->
+  </div>
+
+  <!-- 2026-12-01: 리스크 탭 — 보유 종목 리스크는 office_analysis_server.py GET /risk(risk_board.py),
+       경보·CPI/PPI·FOMC는 status.json. 우선 확인·경보 피드·CPI/PPI·FOMC 패널은 대시보드·라이브 오피스에서 이리로 옮김 -->
+  <div class="tab-panel" data-tab-panel="risk">
+  <section class="risk-signal" id="risk-signal" data-level="none">
+    <div class="risk-signal-light" aria-hidden="true"></div>
+    <div><div class="risk-signal-label">오늘의 위험도</div><div class="risk-signal-title" id="risk-signal-title">계산 중…</div>
+    <ul class="risk-signal-reasons" id="risk-signal-reasons"></ul></div>
+  </section>
+
+  <div class="strategy-panel-full">
+    <div class="dept-head"><h2>보유 종목 리스크</h2><span class="dept-desc" id="risk-holdings-sub">최근 200거래일 일봉·네이버 수급 기준 · 5분마다 갱신</span></div>
+    <div id="risk-holdings" class="risk-cards"><div class="panel-empty">불러오는 중…</div></div>
+  </div>
+
+  <div class="layout risk-layout">
+    <div class="sidebar">
+      <div class="side-panel">
+        <h2>쏠림 리스크</h2>
+        <div id="risk-concentration"><div class="panel-empty">불러오는 중…</div></div>
+      </div>
+      <div class="side-panel">
+        <h2>우선 확인 (제이드)</h2>
+        <div id="priority-alerts"><div class="panel-empty">현재 우선 확인 필요 종목 없음</div></div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="side-panel">
+        <h2>이벤트 캘린더</h2>
+        <div id="risk-events"><div class="panel-empty">불러오는 중…</div></div>
+      </div>
+      <div class="side-panel">
+        <h2>CPI/PPI (노바)</h2>
+        <div id="macro-cpi-ppi"><div class="panel-empty">아직 수집된 데이터 없음</div></div>
+      </div>
+      <div class="side-panel">
+        <h2>FOMC 캘린더 (캘리)</h2>
+        <div id="fomc-calendar"><div class="panel-empty">아직 확인된 일정 없음</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strategy-panel-full">
+    <div class="dept-head"><h2>경보 피드</h2><span class="dept-desc">카이·노바·제이드 — 포트폴리오·리스크 본부가 낸 경보 전체(제이드 교차확인 전 원본), 새 경보가 뜨면 자동으로 추가됩니다</span></div>
+    <div id="risk-alerts"><div class="panel-empty">현재 감지된 경보 없음</div></div>
+  </div>
   </div>
 
   <div class="tab-panel" data-tab-panel="ai-chat">
