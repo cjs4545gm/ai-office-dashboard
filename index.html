@@ -327,6 +327,16 @@
   .aic-msg .aic-who{ display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-bottom:4px; white-space:normal; }
   .aic-msg a{ color:#8fc3ff; }
   .aic-form{ max-width:860px; }
+  .sc-providers{ display:flex; gap:6px; flex-wrap:wrap; }
+  .sc-current{ font-size:14px; font-weight:700; margin:0 0 10px; }
+  .sc-current .sc-code{ font-family:var(--mono); font-size:11.5px; color:var(--muted); font-weight:400; margin-left:6px; }
+  .sc-chart{ margin-bottom:14px; }
+  .sc-chart-bar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .sc-chips{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .sc-chips button{ background:none; border:1px solid var(--line); color:inherit; border-radius:999px; padding:5px 12px; font-size:12px; cursor:pointer; }
+  .sc-chips button:hover:not(:disabled){ border-color:#3182f6; color:#3182f6; }
+  .sc-chips button:disabled{ opacity:.5; cursor:default; }
+  .aic-msg .sc-src{ display:block; margin-top:8px; font-family:var(--mono); font-size:10.5px; color:var(--muted); white-space:normal; }
   .aic-form textarea{ min-height:64px; }
   .strategy-hint{ font-family:var(--mono); font-size:10.5px; color:var(--muted); margin:-2px 0 14px; line-height:1.6; max-width:720px; }
   .strategy-qa{ border-top:1px dashed var(--line); padding-top:12px; display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px; }
@@ -937,6 +947,162 @@
   .wi-table .neg{ color:var(--error); } .wi-table .pos{ color:var(--done); }
   .wi-wrap{ overflow-x:auto; }
   .wi-note{ margin-top:8px; color:var(--muted); font-size:11.5px; line-height:1.6; }
+
+  /* 포트폴리오 탭 (2026-12-01) */
+  .pf-summary{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+  .pf-stat{ padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:var(--wall-2); }
+  .pf-stat small{ display:block; color:var(--muted); font-size:12px; }
+  .pf-stat b{ display:block; margin-top:4px; color:var(--cream); font-family:var(--mono); font-size:20px; font-weight:600; }
+  .pf-stat b.neg{ color:var(--error); } .pf-stat b.pos{ color:var(--done); }
+  .pf-stat span{ color:var(--muted); font-family:var(--mono); font-size:12px; }
+  .pf-add{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px; }
+  .pf-add-search{ flex:1 1 280px; }
+  .pf-add input{ padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:transparent; color:var(--cream); font:inherit; }
+  .pf-add-search input{ width:100%; }
+  #pf-add-qty, #pf-add-avg{ width:120px; }
+  #pf-add-btn{ padding:8px 16px; border:0; border-radius:9px; background:var(--cream); color:#111; font:inherit; font-weight:700; cursor:pointer; }
+  .pf-table{ margin-top:12px; }
+  .pf-table th:nth-child(2), .pf-table td:nth-child(2), .pf-table th:nth-child(10){ text-align:left; }
+  .pf-table select, .pf-table input{ padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--cream); font:inherit; }
+  .pf-table select option{ background:#111; }
+  .pf-table input.pf-memo{ width:150px; text-align:left; }
+  .pf-table td small{ display:block; color:var(--muted); font-size:11px; }
+  .pf-move{ display:flex; flex-direction:column; gap:2px; }
+  .pf-move button, .pf-del{ padding:0 6px; border:1px solid var(--line); border-radius:5px; background:none; color:var(--muted); font-size:11px; cursor:pointer; line-height:1.5; }
+  .pf-del[data-confirm="1"]{ border-color:var(--error); color:var(--error); }
+  .pf-bar{ display:flex; height:12px; margin-top:16px; border-radius:6px; overflow:hidden; background:var(--line); }
+  .pf-bar i{ display:block; height:100%; }
+  .pf-legend{ display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:8px; color:var(--muted); font-size:12px; }
+  .pf-legend em{ display:inline-block; width:9px; height:9px; margin-right:5px; border-radius:2px; font-style:normal; vertical-align:middle; }
+  .pf-apply{ display:grid; grid-template-columns:1fr 1fr; gap:18px; color:var(--cream); font-size:13px; }
+  .pf-apply ul{ margin:6px 0 0; padding-left:18px; line-height:1.8; color:var(--muted); }
+  .pf-apply code{ font-family:var(--mono); color:var(--cream); }
+  .wi-link{ color:#9cc2ff; cursor:pointer; text-decoration:underline; background:none; border:0; font:inherit; padding:0; }
+  @media(max-width:650px){ .pf-apply{ grid-template-columns:1fr; } }
+
+  /* ======================================================================
+     B안 · 토스풍 클린 테마 (2026-12-01, 사용자 선택 — design-preview.html 시안 B)
+     밝은 회색 바탕 + 흰 카드 + 큰 숫자 + 둥근 모서리, 가격은 한국식(상승 빨강·하락 파랑).
+     위쪽 다크 레이어들은 그대로 두고 여기서 덮어쓴다 — 이 블록을 통째로 지우면 이전(다크) 디자인으로 돌아간다.
+     ====================================================================== */
+  :root{
+    --bg-deep:#f2f4f6; --bezel:#f2f4f6; --wall:#f2f4f6; --wall-2:#ffffff; --wall-3:#f9fafb;
+    --line:#e5e8eb; --cream:#191f28; --muted:#6b7684; --idle:#8b95a1; --vacant:#d1d6db;
+    --accent:#3182f6; --working:#f08c00; --done:#12a150; --error:#f04452;
+    --price-up:#f04452; --price-down:#3182f6;
+    --color-paper:#f2f4f6; --color-paper-2:#ffffff; --color-paper-3:#f9fafb;
+    --color-rule:#e5e8eb; --color-rule-2:#d1d6db;
+    --color-ink:#191f28; --color-ink-2:#4e5968; --color-ink-3:#8b95a1;
+    --color-accent:#3182f6; --color-accent-soft:#e8f3ff;
+    --radius-card:20px; --radius-control:12px;
+    --sans:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    color-scheme:light;
+  }
+  html, body{ background:#f2f4f6 !important; color:#191f28; font-family:var(--sans); }
+  body *{ text-shadow:none !important; }
+
+  /* 카드: 테두리 없는 흰 카드, 큰 둥근 모서리 */
+  .strategy-panel-full, .side-panel, .dept-room, .chart-panel, .reports-list, .qa-row, .comment-card,
+  .highlight-tile, .ca-fact, .ca-plan .plan-cell, .risk-signal, .risk-card, .risk-mk, .pf-stat, .news-lens,
+  .quote-card, .office-command .side-panel, .office-command .layout, .office-command, .news-row{
+    background:#ffffff !important; border-color:transparent !important; box-shadow:none !important;
+  }
+  .strategy-panel-full, .side-panel, .dept-room, .chart-panel, .reports-list, .risk-signal, .pf-stat{ border-radius:20px !important; }
+  .risk-card, .risk-mk, .quote-card, .comment-card, .qa-row, .news-lens, .news-row{ border-radius:16px !important; }
+  .strategy-panel-full{ padding:22px 24px; }
+  .office-command .layout, .office-command .sidebar{ background:transparent !important; gap:12px !important; border:0 !important; }
+  .layout{ gap:12px; }
+
+  /* 카드 안의 카드는 회색 면으로(흰 위에 흰 금지) */
+  .risk-card, .risk-mk, .news-lens, .news-row, .quote-card{ background:#f9fafb !important; }
+  .strategy-panel-full .risk-card.risk{ background:#fff5f6 !important; }
+  .strategy-panel-full .risk-card.warn{ background:#fff8ec !important; }
+  .risk-card{ border-left:0 !important; border-top:4px solid #d1d6db !important; }
+  .risk-card.ok{ border-top-color:var(--done) !important; } .risk-card.warn{ border-top-color:var(--working) !important; } .risk-card.risk{ border-top-color:var(--error) !important; }
+  .risk-mk{ border-top-width:4px !important; border-top-style:solid !important; }
+  .risk-mk.ok{ border-top-color:var(--done) !important; } .risk-mk.warn{ border-top-color:var(--working) !important; } .risk-mk.risk{ border-top-color:var(--error) !important; }
+  .risk-signal[data-level="risk"]{ background:#fff0f1 !important; } .risk-signal[data-level="warn"]{ background:#fff6e6 !important; } .risk-signal[data-level="ok"]{ background:#ecf9f1 !important; }
+  .risk-signal-light{ box-shadow:none !important; }
+  .risk-signal-title{ font-size:26px; font-weight:800; }
+
+  /* 제목·글자 */
+  h1, h2, h3, .dept-head h2, .side-panel h2{ color:#191f28 !important; letter-spacing:-.02em; }
+  .side-panel h2, .dept-head h2{ font-size:17px !important; font-weight:700 !important; }
+  .dept-head{ border-color:#f2f4f6 !important; }
+  .dept-desc, .panel-empty, .analysis-hint, .risk-foot, .wi-note, small{ color:#8b95a1; }
+  .risk-mk-val, .pf-stat b, .risk-card-head b{ font-family:var(--sans) !important; font-weight:800 !important; letter-spacing:-.02em; }
+  .pf-stat b{ font-size:24px; } .risk-mk-val{ font-size:26px; }
+
+  /* 탭: 밑줄 스트립 */
+  .tab-nav{ border-color:#e5e8eb !important; background:transparent !important; }
+  .tab-btn{ color:#8b95a1 !important; background:none !important; font-weight:600; font-size:15px; }
+  .tab-btn:hover{ color:#4e5968 !important; }
+  .tab-btn.active{ color:#191f28 !important; font-weight:800; box-shadow:inset 0 -2px 0 #191f28 !important; border-color:#191f28 !important; }
+
+  /* 버튼·입력 */
+  button{ font-family:inherit; }
+  #pf-add-btn, .analysis-custom button, .strategy-form button, #ca-analyze, #aic-send, #sc-send, .iv-toggle button.on, #universe-add{
+    background:#3182f6 !important; border-color:#3182f6 !important; color:#fff !important; border-radius:12px !important; font-weight:700;
+  }
+  input, select, textarea{ background:#f2f4f6 !important; border-color:transparent !important; color:#191f28 !important; border-radius:10px !important; }
+  input:focus, select:focus, textarea:focus{ background:#fff !important; border-color:#3182f6 !important; }
+  select option{ background:#fff !important; color:#191f28; }
+  .stock-btn, .wi-scen button, .news-stock-tabs button, .risk-chip, .history-picker button, .trm-chip{
+    background:#f2f4f6 !important; border-color:transparent !important; color:#4e5968 !important; border-radius:999px !important;
+  }
+  .stock-btn.active, .wi-scen button[aria-pressed="true"], .news-stock-tabs button.on{ background:#191f28 !important; color:#fff !important; }
+  .risk-card.risk .risk-chip, .risk-mk.risk .risk-chip{ background:#ffe3e6 !important; color:#d22030 !important; }
+  .risk-card.warn .risk-chip, .risk-mk.warn .risk-chip{ background:#ffefd1 !important; color:#b36200 !important; }
+  .search-suggestions{ background:#fff !important; border-color:#e5e8eb !important; box-shadow:0 8px 24px rgba(0,0,0,.08) !important; border-radius:12px !important; }
+  .sug-item{ color:#191f28 !important; } .sug-item:hover{ background:#f2f4f6 !important; }
+  .pf-del, .pf-move button{ background:#f2f4f6 !important; border-color:transparent !important; color:#6b7684 !important; border-radius:8px !important; }
+  .wi-link{ color:#3182f6 !important; }
+
+  /* 표 */
+  .wi-table th{ color:#8b95a1 !important; border-color:#e5e8eb !important; }
+  .wi-table td{ border-bottom:1px solid #f2f4f6 !important; }
+
+  /* 가격 방향: 상승 빨강·하락 파랑 */
+  .pos, .up, .tr-up, .trm-up, .q-up, .wi-table .pos, .pf-stat b.pos, .risk-metric .pos, .risk-mk-chg .pos{ color:#f04452 !important; }
+  .neg, .down, .tr-down, .trm-dn, .q-down, .wi-table .neg, .pf-stat b.neg, .risk-metric .neg, .risk-mk-chg .neg{ color:#3182f6 !important; }
+  .risk-corr-bar i{ background:#f08c00 !important; } .risk-corr-bar, .risk-range{ background:#e5e8eb !important; } .risk-range i{ background:#191f28 !important; }
+
+  /* 상태 태그 */
+  .macro-tag.risk{ background:#ffe3e6 !important; color:#d22030 !important; border-color:transparent !important; }
+  .macro-tag.caution{ background:#ffefd1 !important; color:#b36200 !important; border-color:transparent !important; }
+  .macro-tag.safe{ background:#e3f6ea !important; color:#0e7c3f !important; border-color:transparent !important; }
+  .macro-tag.countdown{ background:#f2f4f6 !important; color:#4e5968 !important; border-color:transparent !important; }
+  .macro-row, .call-row, .task-row, .done-row, .log-row, .risk-event, .emp-row{ border-color:#f2f4f6 !important; }
+
+  /* 링크 */
+  a{ color:#3182f6; }
+
+  /* B안 보정 — 라이브 오피스·시세 카드(하드코딩된 다크 색 덮어쓰기) */
+  .office-command{ background:transparent !important; padding:0 !important; }
+  .office-command .org{ background:transparent !important; gap:12px !important; padding:0 !important; }
+  .office-command .dept-room, .office-command .dept-room[data-room]{ background:#ffffff !important; border-radius:20px !important; padding:18px 20px !important; }
+  .office-command .dept-head{ border-color:#f2f4f6 !important; }
+  .office-command .occupant + .occupant{ border-top-color:#f2f4f6 !important; }
+  .office-command .occupant .name, .occupant .name{ color:#191f28 !important; font-size:14px !important; }
+  .office-command .occupant .role, .office-command .occupant .action, .occupant .role, .occupant .action{ color:#6b7684 !important; }
+  .office-command .occupant .avatar{ background:#f2f4f6 !important; border-color:transparent !important; }
+  .office-command .side-panel{ background:#ffffff !important; border-radius:20px !important; padding:18px 20px !important; }
+  .office-command .task-row, .office-command .done-row{ border-color:#f2f4f6 !important; }
+  .office-command-head{ border-color:#e5e8eb !important; }
+  .office-command-state{ background:#e8f3ff !important; color:#3182f6 !important; border-color:transparent !important; border-radius:999px !important; }
+  .org-flow{ background:#ffffff !important; color:#4e5968 !important; border:0 !important; border-radius:14px !important; }
+  .org-flow b{ color:#191f28 !important; } .org-flow i{ color:#3182f6 !important; } .org-flow span{ color:#8b95a1 !important; }
+  .badge, .rank{ background:#f2f4f6 !important; border-color:transparent !important; color:#4e5968 !important; }
+  .quote-card .q-name{ color:#4e5968 !important; }
+  .quote-card .q-price{ color:#191f28 !important; font-family:var(--sans) !important; font-weight:800 !important; font-size:20px !important; }
+  .quote-card:hover{ background:#f2f4f6 !important; }
+  .risk-metric span.sell{ color:#f04452 !important; }
+  input[type="checkbox"]{ accent-color:#3182f6; }
+
+  /* B안 보정 — 차트 SVG(속성으로 박힌 다크 색을 CSS로 덮어씀) */
+  svg line[stroke="#262a35"]{ stroke:#e5e8eb; }
+  svg text[stroke="#0f1116"]{ stroke:#ffffff; }
+  svg rect[fill="#0f1116"]{ fill:#ffffff; stroke:#e5e8eb; }
 </style>
 </head>
 <body>
@@ -958,11 +1124,11 @@
   <div class="tab-nav">
     <button class="tab-btn active" type="button" data-tab="live" aria-current="page">라이브 오피스</button>
     <button class="tab-btn" type="button" data-tab="dashboard">대시보드</button>
+    <button class="tab-btn" type="button" data-tab="portfolio">포트폴리오</button>
     <button class="tab-btn" type="button" data-tab="risk">리스크</button>
     <button class="tab-btn" type="button" data-tab="ai-chat" id="ai-chat-tab-btn">AI 채팅</button>
     <button class="tab-btn" type="button" data-tab="analysis">종목 분석</button>
     <button class="tab-btn" type="button" data-tab="live-prices">시세</button>
-    <button class="tab-btn" type="button" data-tab="chart-analysis">차트 분석</button>
     <button class="tab-btn" type="button" data-tab="reports">리포트</button>
     <button class="tab-btn" type="button" data-tab="news">뉴스</button>
   </div>
@@ -1032,7 +1198,7 @@
   </div>
 
   <div class="strategy-panel-full">
-    <div class="dept-head"><h2>애널리스트별 오늘의 종목 코멘트</h2><span class="dept-desc">탐·베라·주노·카이·제이드가 워치리스트 6종목에 오늘 남긴 의견 — 사이드바 적중률과 별개로 여기서 크게 확인</span></div>
+    <div class="dept-head"><h2>애널리스트별 오늘의 종목 코멘트</h2><span class="dept-desc">탐·베라·주노·카이·제이드가 보유 종목에 오늘 남긴 의견 — 사이드바 적중률과 별개로 여기서 크게 확인</span></div>
     <div id="analyst-comments"><div class="panel-empty">아직 남긴 의견 없음</div></div>
   </div>
 
@@ -1046,6 +1212,35 @@
 
   <!-- 2026-12-01: 리스크 탭 — 보유 종목 리스크는 office_analysis_server.py GET /risk(risk_board.py),
        경보·CPI/PPI·FOMC는 status.json. 우선 확인·경보 피드·CPI/PPI·FOMC 패널은 대시보드·라이브 오피스에서 이리로 옮김 -->
+  <!-- 2026-12-01: 포트폴리오 탭 — 보유 종목의 유일한 원본(obsidian-employees/state/portfolio.json). 저장하면 분석 서버가
+       즉시 반영하고, 매시 도는 직원 스크립트는 다음 실행 때 같은 파일을 읽는다. 수량·평단가는 로컬에만 있고 공개 미러엔 안 나간다. -->
+  <div class="tab-panel" data-tab-panel="portfolio">
+  <section class="pf-summary" id="pf-summary"></section>
+  <div class="strategy-panel-full">
+    <div class="dept-head"><h2>보유 종목</h2><span class="dept-desc" id="pf-sub">불러오는 중…</span></div>
+    <div class="pf-add">
+      <div class="analysis-search pf-add-search">
+        <input id="pf-add-input" aria-label="추가할 종목 검색" placeholder="종목 추가 — 종목명이나 6자리 코드 (예: 현대차, 005380)" autocomplete="off">
+        <div class="search-suggestions" id="pf-suggestions" style="display:none;"></div>
+      </div>
+      <input id="pf-add-qty" type="number" min="0" step="1" inputmode="numeric" placeholder="수량" aria-label="수량">
+      <input id="pf-add-avg" type="number" min="0" step="1" inputmode="numeric" placeholder="평단가(원)" aria-label="평단가">
+      <button id="pf-add-btn" type="button">추가</button>
+    </div>
+    <div class="analysis-hint" id="pf-msg">국내 상장 개별주·ETF만 넣을 수 있어요(토스 종목정보로 확인). 수량·평단가는 비워 둬도 되지만, 넣으면 비중·손익·리스크 계산이 금액 기준으로 바뀌어요.</div>
+    <div class="wi-wrap"><table class="wi-table pf-table"><thead><tr><th></th><th>종목</th><th>업종</th><th>수량</th><th>평단가</th><th>현재가</th><th>평가금액</th><th>비중</th><th>평가손익</th><th>메모</th><th></th></tr></thead>
+      <tbody id="pf-rows"><tr><td colspan="11" class="panel-empty">불러오는 중…</td></tr></tbody></table></div>
+    <div class="pf-bar" id="pf-bar"></div>
+  </div>
+  <div class="strategy-panel-full">
+    <div class="dept-head"><h2>바뀌면 어디에 반영되나요</h2><span class="dept-desc">저장하는 순간 아래 모든 곳이 같은 목록을 씁니다</span></div>
+    <div class="pf-apply">
+      <div><b>즉시</b><ul><li>리스크 탭 — 종목 카드·쏠림·"만약에" 계산기(수량·평단가)</li><li>종목 분석·차트 분석 탭의 보유 종목 버튼</li><li>시세 탭 보유 종목, 대시보드 뉴스 다이제스트·애널리스트 코멘트</li><li>Obsidian <code>포트폴리오.md</code> 노트, 예측 종목의 '보유' 표시</li></ul></div>
+      <div><b>다음 정시 실행 때 (매시)</b><ul><li>브리 — 데일리노트 시세</li><li>탐·레오 — 리서치 노트·매수/매도 가이드</li><li>스카우트·마일로 — 증권사 리포트·수급 수집</li><li>리와인드 — 일/주/월 결산, 전략실·뉴스 관점</li></ul></div>
+    </div>
+  </div>
+  </div>
+
   <div class="tab-panel" data-tab-panel="risk">
   <section class="risk-signal" id="risk-signal" data-level="none">
     <div class="risk-signal-light" aria-hidden="true"></div>
@@ -1064,7 +1259,7 @@
   </div>
 
   <div class="strategy-panel-full">
-    <div class="dept-head"><h2>"만약에" 계산기</h2><span class="dept-desc">보유 수량·평단가는 이 브라우저에만 저장되고 서버로 보내지 않습니다 · 비워 두면 % 변화만 보여 줘요</span></div>
+    <div class="dept-head"><h2>"만약에" 계산기</h2><span class="dept-desc">수량·평단가는 포트폴리오 탭 값을 씁니다 · 비어 있으면 % 변화만 보여 줘요</span></div>
     <div id="risk-whatif"><div class="panel-empty">보유 종목 데이터를 불러오면 표시됩니다</div></div>
   </div>
 
@@ -1124,18 +1319,59 @@
 
   <div class="tab-panel" data-tab-panel="analysis">
   <div class="strategy-panel-full">
-    <div class="dept-head"><h2>종목 분석</h2><span class="dept-desc">워치리스트 6종목은 오늘 자동 생성된 리서치를, 그 외 종목은 실시간 기술적 지표만으로 분석</span></div>
+    <div class="dept-head"><h2>종목 분석</h2><span class="dept-desc">종목을 고르면 차트(이동평균·볼린저·지지/저항·손절/익절)가 뜨고, AI가 그 차트와 실시간 시세·뉴스·수급·재무제표(보유 종목은 최신 리서치 노트까지)를 근거로 답합니다</span></div>
     <div class="analysis-controls" id="watchlist-buttons"></div>
     <div class="analysis-custom">
       <div class="analysis-search">
-        <input id="stock-search-input" aria-label="종목 검색" placeholder="종목명·코드·미국 티커 검색 (예: POSCO홀딩스, 005490, NVDA)" autocomplete="off">
+        <input id="stock-search-input" aria-label="종목 검색" placeholder="다른 종목 검색 (예: POSCO홀딩스, 005490, NVDA) — 고르면 바로 대화 시작" autocomplete="off">
         <div class="search-suggestions" id="search-suggestions" style="display:none;"></div>
       </div>
-      <button id="custom-analyze" type="button" disabled>기술적 분석 시작</button>
-      <button id="custom-financials" type="button" disabled>재무제표 분석</button>
     </div>
-    <div class="analysis-hint" id="analysis-hint">워치리스트는 즉시 표시되고, 그 외 종목도 실시간 시세·뉴스·수급 데이터를 모아 탐·베라·주노·카이·제이드·레오가 같은 형식으로 분석합니다 (20~40초 소요, 증권사 리포트·반도체 가격 데이터는 워치리스트에만 있어 제외). 재무제표 분석은 DART 공시 기준 매출·이익·자산·부채를 전문용어 없이 풀어서 설명합니다 (상장사 전체 대상, 10~30초 소요).</div>
-    <div id="analysis-result"><div class="panel-empty">위에서 종목을 선택하거나 코드를 입력해주세요</div></div>
+    <div class="sc-current" id="sc-current">종목을 먼저 선택하세요</div>
+    <div class="sc-chart" id="sc-chart" hidden>
+    <div class="sc-chart-bar">
+      <div class="ca-periods" id="ca-periods">
+        <button type="button" data-period="3m">3개월</button>
+        <button type="button" data-period="6m" class="active">6개월</button>
+        <button type="button" data-period="1y">1년</button>
+      </div>
+    </div>
+    <div class="ca-toggles" id="ca-toggles">
+      <label><input type="checkbox" data-layer="sma5" checked><span class="sw" style="background:#f0a94e"></span>5일</label>
+      <label><input type="checkbox" data-layer="sma20" checked><span class="sw" style="background:#3ecf5e"></span>20일</label>
+      <label><input type="checkbox" data-layer="sma60" checked><span class="sw" style="background:#6f8cff"></span>60일</label>
+      <label><input type="checkbox" data-layer="sma120"><span class="sw" style="background:#c77dff"></span>120일</label>
+      <label><input type="checkbox" data-layer="bb"><span class="sw" style="background:#8b92a6"></span>볼린저</label>
+      <label><input type="checkbox" data-layer="levels" checked><span class="sw sw-dash"></span>지지/저항</label>
+      <label><input type="checkbox" data-layer="signals" checked>▲▼ 크로스</label>
+      <label><input type="checkbox" data-layer="plan" checked><span class="sw" style="background:#ff5c8a"></span>손절/익절</label>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-head">
+        <span class="chart-title" id="ca-title">종목을 선택해주세요</span>
+        <span class="chart-latest" id="ca-latest"></span>
+      </div>
+      <div id="ca-chart"><div class="panel-empty">위에서 종목을 고르면 차트가 표시됩니다</div></div>
+      <div class="ca-facts" id="ca-facts"></div>
+      <div class="ca-plan" id="ca-plan"></div>
+    </div>
+    </div>
+    <div class="aic-bar">
+      <div class="sc-providers" role="radiogroup" aria-label="AI 선택">
+        <button type="button" class="stock-btn" data-provider="codex" role="radio">Codex (ChatGPT)</button>
+        <button type="button" class="stock-btn" data-provider="gemini" role="radio">Gemini</button>
+        <button type="button" class="stock-btn" data-provider="claude" role="radio">Claude</button>
+      </div>
+      <label class="aic-web"><input type="checkbox" id="sc-web" checked> 웹검색</label>
+      <button type="button" class="aic-clear" id="sc-clear">이 종목 대화 지우기</button>
+    </div>
+    <div class="sc-chips" id="sc-chips"></div>
+    <div class="aic-log" id="sc-log" aria-live="polite"></div>
+    <div class="strategy-form aic-form">
+      <textarea id="sc-input" maxlength="8000" aria-label="선택한 종목에 대해 AI에게 질문" placeholder="이 종목에 대해 물어보세요 (Enter 전송 · Shift+Enter 줄바꿈)"></textarea>
+      <button id="sc-send" type="button">보내기</button>
+    </div>
+    <div class="strategy-hint">대화는 종목별로 이 브라우저에만 저장됩니다. 종목 데이터는 질문할 때 실제로 수집해 함께 보내고(10분간 재사용), 답변은 보통 10초~2분 걸립니다. 참고용이며 투자 판단은 본인 몫입니다.</div>
   </div>
   </div>
 
@@ -1169,48 +1405,6 @@
         <div id="stock-news-list"><div class="panel-empty">종목을 클릭하면 뉴스가 표시됩니다</div></div>
       </div>
     </div>
-  </div>
-  </div>
-
-  <div class="tab-panel" data-tab-panel="chart-analysis">
-  <div class="strategy-panel-full">
-    <div class="dept-head"><h2>차트 분석</h2><span class="dept-desc">일봉 + 이동평균·볼린저·RSI·MACD·거래량, 지지/저항·손절/익절가 자동 계산 — AI 해석은 차트 데이터만 근거로 작성</span></div>
-    <div class="analysis-controls" id="ca-watchlist"></div>
-    <div class="analysis-custom">
-      <div class="analysis-search">
-        <input id="ca-search-input" aria-label="차트 종목 검색" placeholder="종목명·코드·미국 티커 검색 (예: 한화에어로스페이스, 012450, SOXL)" autocomplete="off">
-        <div class="search-suggestions" id="ca-suggestions" style="display:none;"></div>
-      </div>
-      <div class="ca-periods" id="ca-periods">
-        <button type="button" data-period="3m">3개월</button>
-        <button type="button" data-period="6m" class="active">6개월</button>
-        <button type="button" data-period="1y">1년</button>
-      </div>
-    </div>
-    <div class="ca-toggles" id="ca-toggles">
-      <label><input type="checkbox" data-layer="sma5" checked><span class="sw" style="background:#f0a94e"></span>5일</label>
-      <label><input type="checkbox" data-layer="sma20" checked><span class="sw" style="background:#3ecf5e"></span>20일</label>
-      <label><input type="checkbox" data-layer="sma60" checked><span class="sw" style="background:#6f8cff"></span>60일</label>
-      <label><input type="checkbox" data-layer="sma120"><span class="sw" style="background:#c77dff"></span>120일</label>
-      <label><input type="checkbox" data-layer="bb"><span class="sw" style="background:#8b92a6"></span>볼린저</label>
-      <label><input type="checkbox" data-layer="levels" checked><span class="sw sw-dash"></span>지지/저항</label>
-      <label><input type="checkbox" data-layer="signals" checked>▲▼ 크로스</label>
-      <label><input type="checkbox" data-layer="plan" checked><span class="sw" style="background:#ff5c8a"></span>손절/익절</label>
-    </div>
-    <div class="chart-panel">
-      <div class="chart-head">
-        <span class="chart-title" id="ca-title">종목을 선택해주세요</span>
-        <span class="chart-latest" id="ca-latest"></span>
-      </div>
-      <div id="ca-chart"><div class="panel-empty">위에서 종목을 고르면 차트가 표시됩니다</div></div>
-      <div class="ca-facts" id="ca-facts"></div>
-      <div class="ca-plan" id="ca-plan"></div>
-    </div>
-    <div class="ca-ai-head">
-      <button id="ca-analyze" type="button" disabled>AI 차트 해석</button>
-      <span class="analysis-hint">베라(추세)·탐(지지저항)·카이(보조지표)·제이드(시나리오)·레오(종합) — 10~40초 소요, 참고용</span>
-    </div>
-    <div id="ca-result"></div>
   </div>
   </div>
 
@@ -1965,8 +2159,8 @@
           ${metric("60일선 대비", riskPct(h.vs_ma60_pct), riskCls(h.vs_ma60_pct))}
           ${metric(`20일 최저가(${Math.round(h.low20).toLocaleString("ko-KR")})까지`, riskPct(h.to_low20_pct), "neg")}
           ${metric("변동성 20일 / 평소(120일)", h.vol20 ? `${h.vol20.toFixed(0)}% / ${h.vol120 ? h.vol120.toFixed(0) : "–"}%` : "–")}
-          ${metric("외국인", streak(h.foreign_sell_streak), h.foreign_sell_streak >= 3 ? "neg" : "")}
-          ${metric("기관", streak(h.inst_sell_streak), h.inst_sell_streak >= 3 ? "neg" : "")}
+          ${metric("외국인", streak(h.foreign_sell_streak), h.foreign_sell_streak >= 3 ? "sell" : "")}
+          ${metric("기관", streak(h.inst_sell_streak), h.inst_sell_streak >= 3 ? "sell" : "")}
         </div>
         <div class="risk-reasons">${h.reasons.length ? h.reasons.map(r => `<span class="risk-chip">${escapeHtml(r)}</span>`).join("") : '<span class="risk-chip">특이 신호 없음</span>'}</div>
         <div class="risk-foot">일봉 ${escapeHtml(h.as_of || "")} · 수급 ${escapeHtml(h.flow_as_of || "없음")} 기준 · 변동성은 연율화</div>
@@ -2033,10 +2227,10 @@
     const el = document.getElementById("risk-market");
     const ms = (lastRiskData && lastRiskData.market) || [];
     if (!ms.length){ el.innerHTML = '<div class="panel-empty">데이터 없음</div>'; return; }
-    const fmt = (m, v) => m.key === "usdkrw" ? v.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) : m.key === "us10y" ? v.toFixed(2) + "%" : v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const fmt = (m, v) => m.key === "usdkrw" ? v.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) : m.unit === "%" ? v.toFixed(2) + "%" : v.toLocaleString("en-US", { maximumFractionDigits: 2 });
     // 색은 "위험 방향"으로: VIX·금리는 오르면 빨강, 환율은 양방향 모두 위험이라 색 없음, 반도체지수는 내리면 빨강
     const mkCls = (m, v) => m.key === "usdkrw" ? "" : m.key === "sox" ? riskCls(v) : riskCls(-v);
-    const chg = (m) => m.key === "us10y"
+    const chg = (m) => m.unit === "%"
       ? `<span class="${mkCls(m, m.diff1)}">${m.diff1 >= 0 ? "+" : ""}${m.diff1.toFixed(2)}%p</span> 하루 · <span class="${mkCls(m, m.diff20)}">${m.diff20 >= 0 ? "+" : ""}${m.diff20.toFixed(2)}%p</span> 20일`
       : `<span class="${mkCls(m, m.chg1)}">${riskPct(m.chg1, 2)}</span> 하루 · <span class="${mkCls(m, m.chg20)}">${riskPct(m.chg20)}</span> 20일`;
     el.innerHTML = ms.map(m => m.error
@@ -2053,10 +2247,7 @@
         </div>`).join("");
   }
 
-  const WI_KEY = "riskWhatIfV1";
   const WI = { scen: "m10", custom: -15 };
-  function wiLoad(){ try { return JSON.parse(localStorage.getItem(WI_KEY)) || {}; } catch (e) { return {}; } }
-  function wiSave(pos){ try { localStorage.setItem(WI_KEY, JSON.stringify(pos)); } catch (e) {} }
   const WI_SCENARIOS = [
     ["m5", "반도체 -5%"], ["m10", "반도체 -10%"], ["m20", "반도체 -20%"], ["m30", "반도체 -30%"],
     ["low20", "20일 최저가 재시험"], ["ma60", "60일선 복귀"], ["high", "200일 고점 회복"], ["custom", "직접 입력"],
@@ -2075,20 +2266,19 @@
     if (!el) return;
     const hs = ((lastRiskData && lastRiskData.holdings) || []).filter(h => !h.error && h.close);
     if (!hs.length){ el.innerHTML = '<div class="panel-empty">보유 종목 시세를 받지 못해 계산할 수 없습니다</div>'; return; }
-    const pos = wiLoad();
     const won = v => `${Math.round(v).toLocaleString("ko-KR")}원`;
     const sgn = v => `${v > 0 ? "+" : ""}${Math.round(v).toLocaleString("ko-KR")}원`;
     let curT = 0, newT = 0, costT = 0, hasQty = false, hasCost = false;
     const rows = hs.map(h => {
-      const p = pos[h.symbol] || {}, qty = Number(p.qty) || 0, avg = Number(p.avg) || 0;
+      const qty = Number(h.qty) || 0, avg = Number(h.avg_price) || 0;  // 포트폴리오 탭에서 편집(2026-12-01)
       const tgt = wiTarget(h), pct = (tgt / h.close - 1) * 100;
       const cur = qty * h.close, nv = qty * tgt;
       if (qty){ hasQty = true; curT += cur; newT += nv; }
       if (qty && avg){ hasCost = true; costT += qty * avg; }
       const pnl = qty && avg ? nv - qty * avg : null;
       return `<tr><td>${escapeHtml(h.name)}</td>
-        <td><input type="number" min="0" step="1" inputmode="numeric" data-wi-qty="${escapeHtml(h.symbol)}" value="${qty || ""}" placeholder="수량" aria-label="${escapeHtml(h.name)} 보유 수량"></td>
-        <td><input type="number" min="0" step="1" inputmode="numeric" data-wi-avg="${escapeHtml(h.symbol)}" value="${avg || ""}" placeholder="평단가" aria-label="${escapeHtml(h.name)} 평단가"></td>
+        <td>${qty ? `${qty.toLocaleString("ko-KR")}주` : "–"}</td>
+        <td>${avg ? won(avg) : "–"}</td>
         <td>${won(h.close)}</td><td>${won(tgt)}</td>
         <td class="${riskCls(pct)}">${riskPct(pct)}</td>
         <td class="${riskCls(nv - cur)}">${qty ? sgn(nv - cur) : "–"}</td>
@@ -2101,20 +2291,16 @@
         ${WI.scen === "custom" ? `<input type="number" step="1" data-wi-custom value="${WI.custom}" aria-label="직접 입력 변동률(%)">%` : ""}</div>
       <div class="wi-wrap"><table class="wi-table"><thead><tr><th>종목</th><th>보유 수량</th><th>평단가</th><th>현재가</th><th>시나리오 가격</th><th>변동률</th><th>평가액 변화</th><th>평단 대비 손익</th></tr></thead>
       <tbody>${rows}${total}</tbody></table></div>
-      <div class="wi-note">"반도체 -N%"는 보유 종목이 모두 같은 비율로 움직인다고 가정해요(두 종목 상관계수가 높아 실제로도 같이 움직이는 편). 최저가·60일선·고점 시나리오는 종목별 실제 가격을 써요. 수수료·세금은 빠져 있어요.</div>`;
+      <div class="wi-note">${hs.some(h => !h.qty) ? '수량·평단가가 비어 있는 종목은 % 변화만 보여요 — <button type="button" class="wi-link" data-goto-portfolio>포트폴리오 탭에서 입력</button>. ' : '수량·평단가는 <button type="button" class="wi-link" data-goto-portfolio>포트폴리오 탭</button>에서 바꿀 수 있어요. '}"반도체 -N%"는 보유 종목이 모두 같은 비율로 움직인다고 가정해요(두 종목 상관계수가 높아 실제로도 같이 움직이는 편). 최저가·60일선·고점 시나리오는 종목별 실제 가격을 써요. 수수료·세금은 빠져 있어요.</div>`;
   }
   document.getElementById("risk-whatif").addEventListener("click", e => {
+    if (e.target.closest("[data-goto-portfolio]")){ document.querySelector('.tab-btn[data-tab="portfolio"]').click(); return; }
     const b = e.target.closest("[data-wi-scen]");
     if (b){ WI.scen = b.dataset.wiScen; renderWhatIf(); }
   });
   document.getElementById("risk-whatif").addEventListener("change", e => {
     const t = e.target;
-    if ("wiCustom" in t.dataset){ WI.custom = Number(t.value) || 0; renderWhatIf(); return; }
-    const sym = t.dataset.wiQty || t.dataset.wiAvg;
-    if (!sym) return;
-    const pos = wiLoad(); pos[sym] = pos[sym] || {};
-    pos[sym][t.dataset.wiQty ? "qty" : "avg"] = Math.max(0, Number(t.value) || 0);
-    wiSave(pos); renderWhatIf();
+    if ("wiCustom" in t.dataset){ WI.custom = Number(t.value) || 0; renderWhatIf(); }
   });
   document.querySelector('.tab-btn[data-tab="risk"]').addEventListener("click", loadRisk);
   setInterval(() => {
@@ -2124,76 +2310,139 @@
   // ---- 종목 분석 탭 — office_analysis_server.py(127.0.0.1:8769)에 붙는다.
   // office-local-server(8767)로 연 로컬 버전에서만 CORS가 허용된다 — 전략실과 동일한 제약.
   const ANALYSIS_ORIGIN = "http://127.0.0.1:8769";
-  const WATCHLIST_STOCKS = [];
-  let selectedWatchlistStock = null;
+  // 종목 분석 = 종목별 AI 채팅(2026-12-02) — POST /stock-chat이 시세·지표·뉴스·수급·재무·리서치 노트를 실제로
+  // 모아 프롬프트에 붙이고, AI 채팅 탭과 같은 구독 CLI(Codex·Gemini·Claude)로 답한다.
+  let WATCHLIST_STOCKS = [];  // 포트폴리오 탭 데이터를 받으면 그 목록으로 바뀐다
+  const SC_LS = "stockChat.v1", SC_LS_PROV = "stockChat.provider", SC_MAX_MSGS = 40, SC_MAX_STOCKS = 30;
+  const SC_LABEL = { codex: "Codex (ChatGPT)", gemini: "Gemini", claude: "Claude" };
+  const SC_CHIPS = [
+    ["차트 분석", "지금 보이는 차트를 분석해줘. 추세 → 지지·저항 → 보조지표·거래량 → 상승/하락 시나리오(어떤 가격을 넘거나 깨면 성립하는지) → 손절·익절 가이드 순서로 짧게."],
+    ["종합 분석", "이 종목 지금 상황을 종합 분석해줘. 추세·지표 → 뉴스 → 수급 → 재무 순서로 정리하고 마지막에 한 줄 결론."],
+    ["재무제표 쉽게", "재무제표를 전문용어 없이 쉽게 설명해줘. 돈을 잘 벌고 있는지, 재정이 튼튼한지 중심으로."],
+    ["매수·매도 포인트", "차트와 지표 기준으로 참고할 만한 매수·손절·익절 가격대를 근거와 함께 알려줘."],
+    ["뉴스·수급 요약", "최근 뉴스와 외국인·기관 수급 흐름을 요약하고 주가에 어떤 의미인지 알려줘."],
+    ["리스크", "지금 이 종목에서 조심해야 할 리스크를 짚어줘."],
+    ["리서치 노트 요약", "최신 리서치 노트 핵심만 요약해줘.", true],  // 보유 종목만
+  ];
+  let scStore = {};
+  try { scStore = JSON.parse(localStorage.getItem(SC_LS) || "{}") || {}; } catch { scStore = {}; }
+  let scProvider = localStorage.getItem(SC_LS_PROV) || "codex";
+  let scTarget = null;   // {name, code}
+  let scBusy = null;     // 답변 기다리는 종목 코드
+  const scLog = document.getElementById("sc-log"), scInput = document.getElementById("sc-input"), scSend = document.getElementById("sc-send");
 
-  function renderWatchlistButtons(){
-    const el = document.getElementById("watchlist-buttons");
-    el.innerHTML = WATCHLIST_STOCKS.map(name => `<button type="button" class="stock-btn" data-stock="${escapeHtml(name)}">${escapeHtml(name)}</button>`).join("");
-    el.querySelectorAll(".stock-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        el.querySelectorAll(".stock-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedWatchlistStock = btn.dataset.stock;
-        loadResearch(btn.dataset.stock);
-      });
-    });
-  }
-  renderWatchlistButtons();
-
-  function bubbleTagHTML(bubble){
+  function bubbleTagHTML(bubble){  // 차트 분석 탭 버블도 쓴다
     if (!bubble.tag) return "";
     return `<span class="call-tag ${bubble.tag === "buy" ? "buy" : bubble.tag === "sell" ? "sell" : "hold"}">${escapeHtml(bubble.tag_label || "")}</span>`;
   }
+  function scMd(text){
+    let h = escapeHtml(text);
+    h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    h = h.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+    h = h.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+    h = h.replace(/^#{1,4}\s+(.+)$/gm, "<b>$1</b>");
+    return h;
+  }
+  function scSave(){
+    const codes = Object.keys(scStore).sort((a, b) => (scStore[b].at || 0) - (scStore[a].at || 0));
+    codes.slice(SC_MAX_STOCKS).forEach(c => delete scStore[c]);
+    localStorage.setItem(SC_LS, JSON.stringify(scStore));
+  }
+  const scMsgs = code => (scStore[code]?.msgs) || [];
+  const scIsHeld = code => WATCHLIST_STOCKS.some(w => w.code === code);
 
-  function renderBubbles(bubbles){
-    const el = document.getElementById("analysis-result");
-    if (!bubbles || bubbles.length === 0){
-      el.innerHTML = '<div class="panel-empty">표시할 내용이 없음</div>';
-      return;
+  function renderStockChat(){
+    const cur = document.getElementById("sc-current");
+    cur.innerHTML = scTarget ? `💬 ${escapeHtml(scTarget.name)}<span class="sc-code">${escapeHtml(scTarget.code)}${scIsHeld(scTarget.code) ? " · 보유" : ""}</span>` : "종목을 먼저 선택하세요";
+    document.querySelectorAll("#watchlist-buttons .stock-btn").forEach(b => b.classList.toggle("active", !!scTarget && b.dataset.code === scTarget.code));
+    document.querySelectorAll(".sc-providers .stock-btn").forEach(b => {
+      const on = b.dataset.provider === scProvider;
+      b.classList.toggle("active", on); b.setAttribute("aria-checked", on);
+    });
+    const busyHere = scTarget && scBusy === scTarget.code;
+    document.getElementById("sc-chips").innerHTML = scTarget ? SC_CHIPS.filter(c => !c[2] || scIsHeld(scTarget.code))
+      .map((c, i) => `<button type="button" data-q="${escapeHtml(c[1])}"${scBusy ? " disabled" : ""}>${escapeHtml(c[0])}</button>`).join("") : "";
+    if (!scTarget){
+      scLog.innerHTML = '<div class="panel-empty">위에서 보유 종목을 누르거나 다른 종목을 검색하세요</div>';
+    } else {
+      const msgs = scMsgs(scTarget.code);
+      scLog.innerHTML = msgs.length || busyHere ? msgs.map(m => m.role === "user"
+          ? `<div class="aic-msg user">${escapeHtml(m.text)}</div>`
+          : `<div class="aic-msg ai${m.error ? " err" : ""}"><span class="aic-who">${escapeHtml(SC_LABEL[m.provider] || "AI")}${m.secs ? ` · ${m.secs}초` : ""}</span>${scMd(m.text)}${m.sources ? `<span class="sc-src">근거 데이터: ${escapeHtml(m.sources.join(" · ") || "없음")}${m.data_at ? ` (${escapeHtml(m.data_at)} 수집)` : ""}</span>` : ""}</div>`).join("")
+          + (busyHere ? `<div class="aic-msg ai"><span class="aic-who">${escapeHtml(SC_LABEL[scProvider])}</span>종목 데이터 모으고 답변 작성 중…</div>` : "")
+        : '<div class="panel-empty">아래 버튼으로 바로 물어보거나 직접 질문을 입력하세요</div>';
+      scLog.scrollTop = scLog.scrollHeight;
     }
-    el.innerHTML = `<div class="chat-feed">${bubbles.map(b => `
-      <div class="chat-bubble">
-        <div class="avatar">${escapeHtml(b.emoji || "🙂")}</div>
-        <div class="bubble-body">
-          <div class="bubble-head"><span class="name">${escapeHtml(b.name || "")}</span><span class="role">${escapeHtml(b.role || "")}</span>${bubbleTagHTML(b)}</div>
-          <div class="bubble-text">${escapeHtml(b.text || "")}</div>
-        </div>
-      </div>`).join("")}</div>`;
+    scSend.disabled = !scTarget || !!scBusy;
+    scSend.textContent = scBusy ? "답변 기다리는 중…" : "보내기";
   }
 
-  async function loadResearch(stock){
-    const el = document.getElementById("analysis-result");
-    el.innerHTML = '<div class="analysis-loading">최신 리서치 노트 불러오는 중…</div>';
+  function selectStock(target){
+    scTarget = { name: target.name, code: String(target.code).toUpperCase() };
+    hideSuggestions();
+    renderStockChat();
+    document.getElementById("sc-chart").hidden = false;
+    selectChartStock(scTarget);  // 차트 분석 탭 통합(2026-12-02) — 같은 종목 차트를 대화 위에 그린다
+    scInput.focus();
+  }
+
+  async function sendStockChat(text){
+    text = (text ?? scInput.value).trim();
+    if (!text || !scTarget || scBusy) return;
+    const target = scTarget, asked = scProvider, started = Date.now();
+    const entry = scStore[target.code] || (scStore[target.code] = { name: target.name, msgs: [] });
+    entry.msgs.push({ role: "user", text }); entry.at = Date.now();
+    if (text === scInput.value.trim()) scInput.value = "";
+    scBusy = target.code; scSave(); renderStockChat();
     try {
-      const resp = await fetch(`${ANALYSIS_ORIGIN}/research?stock=${encodeURIComponent(stock)}`, { signal: AbortSignal.timeout(10000) });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) throw new Error(data.error || "불러오기 실패");
-      renderBubbles(data.bubbles);
+      const r = await fetch(`${ANALYSIS_ORIGIN}/stock-chat`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider: asked, web: document.getElementById("sc-web").checked, symbol: target.code, name: target.name, period: caPeriod,
+          messages: entry.msgs.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, text: m.text })) }),
+        signal: AbortSignal.timeout(180000),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.ok) throw new Error(data.error || `서버 오류 ${r.status}`);
+      entry.msgs.push({ role: "ai", provider: data.provider, text: data.answer, secs: Math.round((Date.now() - started) / 1000),
+                        sources: data.sources || [], data_at: data.data_at });
     } catch (e) {
-      el.innerHTML = `<div class="analysis-error">불러오지 못했습니다 — ${escapeHtml(e.message)}<br>Mac에서 오피스 로컬 서버(office_analysis_server.py)가 켜져 있는지 확인해주세요.</div>`;
+      const msg = e.name === "TimeoutError" ? "시간 초과(3분) — 다시 시도하거나 다른 AI를 골라보세요"
+        : e instanceof TypeError ? "로컬 분석 서버(8769)에 연결할 수 없습니다 — Mac에서 office_analysis_server.py가 켜져 있는지 확인해주세요" : e.message;
+      entry.msgs.push({ role: "ai", provider: asked, text: msg, error: true });
+    } finally {
+      entry.msgs = entry.msgs.slice(-SC_MAX_MSGS); entry.at = Date.now();
+      scBusy = null; scSave(); renderStockChat();
     }
   }
 
-  // 종목 검색 자동완성 — office_analysis_server.py의 /search(DART 상장사 전체 목록 캐시)를 호출.
-  let selectedCustomStock = null;   // {name, code} — 드롭다운에서 고른 종목
-  let searchDebounceTimer = null;
+  function renderWatchlistButtons(){
+    const el = document.getElementById("watchlist-buttons");
+    el.innerHTML = WATCHLIST_STOCKS.map(w => `<button type="button" class="stock-btn" data-stock="${escapeHtml(w.name)}" data-code="${escapeHtml(w.code)}">${escapeHtml(w.name)}</button>`).join("");
+    el.querySelectorAll(".stock-btn").forEach(btn => btn.addEventListener("click", () => selectStock({ name: btn.dataset.stock, code: btn.dataset.code })));
+    renderStockChat();
+  }
 
+  document.querySelectorAll(".sc-providers .stock-btn").forEach(b => b.addEventListener("click", () => {
+    scProvider = b.dataset.provider; localStorage.setItem(SC_LS_PROV, scProvider); renderStockChat();
+  }));
+  document.getElementById("sc-chips").addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-q]"); if (b) sendStockChat(b.dataset.q);
+  });
+  scSend.addEventListener("click", () => sendStockChat());
+  scInput.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); sendStockChat(); }
+  });
+  document.getElementById("sc-clear").addEventListener("click", () => {
+    if (!scTarget || scBusy) return; delete scStore[scTarget.code]; scSave(); renderStockChat();
+  });
+
+  // 종목 검색 자동완성 — office_analysis_server.py의 /search(DART 상장사 전체 목록 캐시)를 호출. 고르면 바로 그 종목 대화로.
+  let searchDebounceTimer = null;
   const searchInput = document.getElementById("stock-search-input");
   const suggestionsEl = document.getElementById("search-suggestions");
-  const analyzeButton = document.getElementById("custom-analyze");
-  const financialsButton = document.getElementById("custom-financials");
-
   function hideSuggestions(){ suggestionsEl.style.display = "none"; suggestionsEl.innerHTML = ""; }
-
   // 자동완성 없이 직접 입력해도 되는 코드 — 국내 6자리 종목코드 또는 미국 티커(SOXL 등, 2026-09-25)
   const RAW_CODE_RE = /^(\d{6}|[A-Za-z]{1,5})$/;
-  function updateAnalyzeButtonState(){
-    const raw = searchInput.value.trim();
-    const disabled = !selectedCustomStock && !RAW_CODE_RE.test(raw);
-    analyzeButton.disabled = disabled;
-    financialsButton.disabled = disabled;
-  }
 
   async function runSearch(query){
     if (!query){ hideSuggestions(); return; }
@@ -2201,88 +2450,36 @@
       const resp = await fetch(`${ANALYSIS_ORIGIN}/search?q=${encodeURIComponent(query)}`, { signal: AbortSignal.timeout(5000) });
       const data = await resp.json();
       const results = (data.ok && data.results) || [];
-      if (results.length === 0){
-        suggestionsEl.innerHTML = '<div class="sug-empty">일치하는 종목 없음</div>';
-      } else {
-        suggestionsEl.innerHTML = results.map(r => `<div class="sug-item" data-name="${escapeHtml(r.name)}" data-code="${escapeHtml(r.code)}"><span>${escapeHtml(r.name)}</span><span class="sug-code">${escapeHtml(r.code)}</span></div>`).join("");
-      }
+      suggestionsEl.innerHTML = results.length === 0 ? '<div class="sug-empty">일치하는 종목 없음</div>'
+        : results.map(r => `<div class="sug-item" data-name="${escapeHtml(r.name)}" data-code="${escapeHtml(r.code)}"><span>${escapeHtml(r.name)}</span><span class="sug-code">${escapeHtml(r.code)}</span></div>`).join("");
       suggestionsEl.style.display = "block";
     } catch (e) {
       hideSuggestions();
     }
   }
-
   searchInput.addEventListener("input", () => {
-    selectedCustomStock = null;
-    updateAnalyzeButtonState();
     clearTimeout(searchDebounceTimer);
     const query = searchInput.value.trim();
     searchDebounceTimer = setTimeout(() => runSearch(query), 250);
   });
-
+  searchInput.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    const first = suggestionsEl.querySelector(".sug-item[data-code]"), raw = searchInput.value.trim();
+    if (first) selectStock({ name: first.dataset.name, code: first.dataset.code });
+    else if (RAW_CODE_RE.test(raw)) selectStock({ name: raw.toUpperCase(), code: raw.toUpperCase() });
+    else return;
+    searchInput.value = "";
+  });
   suggestionsEl.addEventListener("click", (ev) => {
     const item = ev.target.closest(".sug-item[data-code]");
     if (!item) return;
-    selectedCustomStock = { name: item.dataset.name, code: item.dataset.code };
-    searchInput.value = item.dataset.name;
-    hideSuggestions();
-    updateAnalyzeButtonState();
+    selectStock({ name: item.dataset.name, code: item.dataset.code });
+    searchInput.value = "";
   });
-
   document.addEventListener("click", (ev) => {
     if (!ev.target.closest(".analysis-search")) hideSuggestions();
   });
-
-  function resolveCustomTarget(){
-    const raw = searchInput.value.trim();
-    return selectedCustomStock || (RAW_CODE_RE.test(raw) ? { name: raw.toUpperCase(), code: raw.toUpperCase() } : null);
-  }
-
-  analyzeButton.addEventListener("click", async () => {
-    const target = resolveCustomTarget();
-    if (!target) return;
-
-    document.querySelectorAll("#watchlist-buttons .stock-btn").forEach(b => b.classList.remove("active"));
-    selectedWatchlistStock = null;
-    hideSuggestions();
-    const el = document.getElementById("analysis-result");
-    el.innerHTML = '<div class="analysis-loading">실시간 시세로 기술적 지표 계산 후 분석 작성 중… (10~30초 소요)</div>';
-    analyzeButton.disabled = true;
-    financialsButton.disabled = true;
-    try {
-      const resp = await fetch(`${ANALYSIS_ORIGIN}/technical?symbol=${encodeURIComponent(target.code)}&name=${encodeURIComponent(target.name)}`, { signal: AbortSignal.timeout(60000) });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) throw new Error(data.error || "분석 실패");
-      renderBubbles(data.bubbles);
-    } catch (e) {
-      el.innerHTML = `<div class="analysis-error">분석하지 못했습니다 — ${escapeHtml(e.message)}</div>`;
-    } finally {
-      updateAnalyzeButtonState();
-    }
-  });
-
-  financialsButton.addEventListener("click", async () => {
-    const target = resolveCustomTarget();
-    if (!target) return;
-
-    document.querySelectorAll("#watchlist-buttons .stock-btn").forEach(b => b.classList.remove("active"));
-    selectedWatchlistStock = null;
-    hideSuggestions();
-    const el = document.getElementById("analysis-result");
-    el.innerHTML = '<div class="analysis-loading">DART 공시에서 재무제표 가져와 분석 작성 중… (10~30초 소요)</div>';
-    analyzeButton.disabled = true;
-    financialsButton.disabled = true;
-    try {
-      const resp = await fetch(`${ANALYSIS_ORIGIN}/financials?symbol=${encodeURIComponent(target.code)}&name=${encodeURIComponent(target.name)}`, { signal: AbortSignal.timeout(60000) });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) throw new Error(data.error || "분석 실패");
-      renderBubbles(data.bubbles);
-    } catch (e) {
-      el.innerHTML = `<div class="analysis-error">분석하지 못했습니다 — ${escapeHtml(e.message)}</div>`;
-    } finally {
-      updateAnalyzeButtonState();
-    }
-  });
+  renderWatchlistButtons();
 
   // ---- 📈 시세 탭 — office_analysis_server.py의 /live-prices, /candles.
   // stock-dashboard(Streamlit)의 실시간 시세+캔들차트를 부서현황판에 통합하는 첫 단계(2026-09-23).
@@ -2557,7 +2754,7 @@
   document.querySelector('.tab-btn[data-tab="live-prices"]').addEventListener("click", () => setTimeout(pollLivePrices, 0));  // 탭 전환 핸들러가 패널을 연 다음에 실행
   document.addEventListener("visibilitychange", () => pollLivePrices());
 
-  // ---- 📉 차트 분석 탭 — office_analysis_server.py의 /chart-data(즉시), /chart-analysis(claude).
+  // ---- 📉 차트 — 종목 분석 탭 안에서 그린다(2026-12-02 통합). office_analysis_server.py의 /chart-data(즉시 계산).
   // 지표·지지저항·크로스는 서버가 계산하고, 여기선 SVG로 그리기만 한다(외부 차트 라이브러리 미사용).
   const CA_UP = "#e63946", CA_DOWN = "#3a86ff";
   const CA_SMA_COLORS = { sma5: "#f0a94e", sma20: "#3ecf5e", sma60: "#6f8cff", sma120: "#c77dff" };
@@ -2565,16 +2762,181 @@
   let caPeriod = "6m";
   let caData = null;        // 마지막 /chart-data 응답
   let caSearchTimer = null;
-  const caInput = document.getElementById("ca-search-input");
-  const caSuggestions = document.getElementById("ca-suggestions");
-  const caAnalyzeButton = document.getElementById("ca-analyze");
 
-  const CA_WATCHLIST = [];
-  document.getElementById("ca-watchlist").innerHTML = CA_WATCHLIST.map(([name, code]) =>
-    `<button type="button" class="stock-btn" data-name="${escapeHtml(name)}" data-code="${code}">${escapeHtml(name)}</button>`).join("");
-  document.querySelectorAll("#ca-watchlist .stock-btn").forEach(btn => {
-    btn.addEventListener("click", () => selectChartStock({ name: btn.dataset.name, code: btn.dataset.code }));
+
+  // ---- 포트폴리오 탭 (2026-12-01) — GET/POST /portfolio (portfolio_store.py) ----
+  let PF = null;
+  const PF_COLORS = ["#7aa7ff", "#f0a94e", "#3ecf5e", "#d58cff", "#ef6b63", "#5fd4d4", "#e8d36a", "#9aa3b8"];
+  const pfWon = v => v === null || v === undefined || Number.isNaN(v) ? "–" : `${Math.round(v).toLocaleString("ko-KR")}원`;
+  const pfSgn = v => v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${Math.round(v).toLocaleString("ko-KR")}원`;
+  const pfCls = v => v === null || v === undefined ? "" : v < 0 ? "neg" : v > 0 ? "pos" : "";
+
+  function applyPortfolioEverywhere(){
+    const hs = PF.holdings;
+    WATCHLIST_STOCKS = hs.map(h => ({ name: h.name, code: h.symbol.split(".")[0] }));
+    renderWatchlistButtons();
+  }
+
+  function renderPortfolio(){
+    const hs = PF.holdings;
+    const rows = hs.map(h => {
+      const value = h.qty && h.price ? h.qty * h.price : null;
+      const cost = h.qty && h.avg_price ? h.qty * h.avg_price : null;
+      return { ...h, value, cost, pnl: value !== null && cost !== null ? value - cost : null };
+    });
+    const totalValue = rows.reduce((a, r) => a + (r.value || 0), 0);
+    const totalCost = rows.reduce((a, r) => a + (r.cost || 0), 0);
+    const pnlRows = rows.filter(r => r.pnl !== null);
+    const totalPnl = pnlRows.reduce((a, r) => a + r.pnl, 0);
+    const costOfPnl = pnlRows.reduce((a, r) => a + r.cost, 0);
+    const dayChg = rows.reduce((a, r) => a + (r.qty && r.change ? r.qty * r.change : 0), 0);
+    const allValued = rows.length && rows.every(r => r.value !== null);
+    const stat = (label, val, cls = "", sub = "") => `<div class="pf-stat"><small>${label}</small><b class="${cls}">${val}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
+    document.getElementById("pf-summary").innerHTML =
+      stat("보유 종목", `${rows.length}개`, "", `${new Set(rows.map(r => r.sector || "기타")).size}개 업종`) +
+      stat("평가금액", totalValue ? pfWon(totalValue) : "–", "", allValued ? "현재가 × 수량" : "수량 입력한 종목만") +
+      stat("매입금액", totalCost ? pfWon(totalCost) : "–", "", "평단가 × 수량") +
+      stat("평가손익", pnlRows.length ? pfSgn(totalPnl) : "–", pfCls(totalPnl), pnlRows.length && costOfPnl ? riskPct(totalPnl / costOfPnl * 100, 2) : "평단가를 넣으면 계산돼요") +
+      stat("오늘 변동", totalValue ? pfSgn(dayChg) : "–", pfCls(dayChg), "토스 우선 · 막히면 네이버 시세");
+    const sectorOpts = (cur) => [...new Set([...(PF.sectors || []), cur || "기타"])].map(x => `<option${x === cur ? " selected" : ""}>${escapeHtml(x)}</option>`).join("");
+    document.getElementById("pf-rows").innerHTML = rows.length ? rows.map((r, i) => `<tr>
+        <td><div class="pf-move"><button type="button" data-pf-move="-1" data-sym="${escapeHtml(r.symbol)}" ${i === 0 ? "disabled" : ""} aria-label="위로">▲</button><button type="button" data-pf-move="1" data-sym="${escapeHtml(r.symbol)}" ${i === rows.length - 1 ? "disabled" : ""} aria-label="아래로">▼</button></div></td>
+        <td>${escapeHtml(r.name)}<small>${escapeHtml(r.symbol)}${r.type === "etf" ? " · ETF" : ""}</small></td>
+        <td><select data-pf-field="sector" data-sym="${escapeHtml(r.symbol)}" aria-label="${escapeHtml(r.name)} 업종">${sectorOpts(r.sector)}</select></td>
+        <td><input type="number" min="0" step="1" data-pf-field="qty" data-sym="${escapeHtml(r.symbol)}" value="${r.qty ?? ""}" placeholder="수량" aria-label="${escapeHtml(r.name)} 수량"></td>
+        <td><input type="number" min="0" step="1" data-pf-field="avg_price" data-sym="${escapeHtml(r.symbol)}" value="${r.avg_price ?? ""}" placeholder="평단가" aria-label="${escapeHtml(r.name)} 평단가"></td>
+        <td>${pfWon(r.price)}<small class="${pfCls(r.change_pct)}">${r.change_pct === null || r.change_pct === undefined ? "시세 없음" : riskPct(r.change_pct, 2)}</small></td>
+        <td>${pfWon(r.value)}</td>
+        <td>${r.value !== null && totalValue ? `${(r.value / totalValue * 100).toFixed(1)}%` : "–"}</td>
+        <td class="${pfCls(r.pnl)}">${r.pnl === null ? "–" : `${pfSgn(r.pnl)}<small>${riskPct((r.price / r.avg_price - 1) * 100, 2)}</small>`}</td>
+        <td><input class="pf-memo" data-pf-field="memo" data-sym="${escapeHtml(r.symbol)}" value="${escapeHtml(r.memo || "")}" placeholder="메모" maxlength="200" aria-label="${escapeHtml(r.name)} 메모"></td>
+        <td><button type="button" class="pf-del" data-pf-del="${escapeHtml(r.symbol)}" aria-label="${escapeHtml(r.name)} 삭제">삭제</button></td></tr>`).join("")
+      : '<tr><td colspan="11" class="panel-empty">보유 종목이 없어요. 위에서 추가하세요.</td></tr>';
+    // 업종 구성 막대 — 전 종목 수량이 있으면 금액 비중, 아니면 종목 수 비중
+    const w = {}; rows.forEach(r => { const k = r.sector || "기타"; w[k] = (w[k] || 0) + (allValued ? r.value : 1); });
+    const tw = Object.values(w).reduce((a, b) => a + b, 0) || 1;
+    const ents = Object.entries(w).sort((a, b) => b[1] - a[1]);
+    document.getElementById("pf-bar").outerHTML = `<div id="pf-bar"><div class="pf-bar">${ents.map(([, v], i) => `<i style="width:${v / tw * 100}%;background:${PF_COLORS[i % PF_COLORS.length]}"></i>`).join("")}</div>
+      <div class="pf-legend">${ents.map(([k, v], i) => `<span><em style="background:${PF_COLORS[i % PF_COLORS.length]}"></em>${escapeHtml(k)} ${(v / tw * 100).toFixed(0)}%</span>`).join("")}<span>· ${allValued ? "평가금액 기준" : "종목 수 기준(수량 미입력 종목 있음)"}</span></div></div>`;
+    document.getElementById("pf-sub").textContent = `마지막 저장 ${PF.updated_at ? PF.updated_at.slice(0, 16).replace("T", " ") : "–"} · 현재가는 토스 우선 · 막히면 네이버`;
+  }
+
+  function pfMsg(text, isError){
+    const el = document.getElementById("pf-msg");
+    el.textContent = text;
+    el.className = `analysis-hint${isError ? " error" : ""}`;
+  }
+
+  async function loadPortfolio(){
+    if (IS_PUBLIC_MIRROR){
+      document.getElementById("pf-rows").innerHTML = '<tr><td colspan="11" class="panel-empty">공개 페이지에는 표시하지 않습니다 — Mac의 로컬 현황판(localhost:8767)에서 확인하세요</td></tr>';
+      document.getElementById("pf-sub").textContent = "로컬 전용";
+      return;
+    }
+    try {
+      const resp = await fetch(`${ANALYSIS_ORIGIN}/portfolio`, { signal: AbortSignal.timeout(10000) });
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || "요청 실패");
+      PF = data;
+      renderPortfolio();
+      applyPortfolioEverywhere();
+      await migrateWhatIfToPortfolio();
+    } catch (e) {
+      document.getElementById("pf-rows").innerHTML = `<tr><td colspan="11" class="panel-empty">분석 서버(127.0.0.1:8769)에 연결하지 못했습니다 — ${escapeHtml(e.message)}</td></tr>`;
+    }
+  }
+
+  async function pfPost(body, okMsg){
+    try {
+      const resp = await fetch(`${ANALYSIS_ORIGIN}/portfolio`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || "저장 실패");
+      await loadPortfolio();  // 현재가까지 다시 받아 그린다
+      lastRiskData = null;     // 리스크 탭은 다음에 열 때 새 목록으로 다시 계산
+      if (okMsg) pfMsg(okMsg);
+      return true;
+    } catch (e) {
+      pfMsg(e.message, true);
+      return false;
+    }
+  }
+
+  // 리스크 탭 계산기에 브라우저로만 넣어 두었던 수량·평단가(riskWhatIfV1)를 한 번만 포트폴리오로 옮긴다
+  async function migrateWhatIfToPortfolio(){
+    let old; try { old = JSON.parse(localStorage.getItem("riskWhatIfV1")); } catch (e) { old = null; }
+    if (!old) return;
+    localStorage.removeItem("riskWhatIfV1");
+    for (const [sym, v] of Object.entries(old)){
+      const h = PF.holdings.find(x => x.symbol === sym);
+      if (!h || (h.qty && h.avg_price)) continue;
+      const body = { action: "update", symbol: sym };
+      if (!h.qty && v.qty) body.qty = v.qty;
+      if (!h.avg_price && v.avg) body.avg_price = v.avg;
+      if (Object.keys(body).length > 2) await pfPost(body, "리스크 계산기에 입력해 둔 수량·평단가를 포트폴리오로 옮겼어요");
+    }
+  }
+
+  let pfPick = null, pfSearchTimer = null;
+  document.getElementById("pf-add-input").addEventListener("input", (event) => {
+    pfPick = null;
+    clearTimeout(pfSearchTimer);
+    const q = event.target.value.trim(), box = document.getElementById("pf-suggestions");
+    if (!q){ box.style.display = "none"; return; }
+    pfSearchTimer = setTimeout(async () => {
+      try {
+        const resp = await fetch(`${ANALYSIS_ORIGIN}/search?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(8000) });
+        const results = ((await resp.json()).results || []).filter(r => /^\d/.test(r.code));  // 국내 종목만
+        box.innerHTML = results.map(r => `<div class="sug-item" data-pf-pick="${escapeHtml(r.code)}" data-name="${escapeHtml(r.name)}">${escapeHtml(r.name)} <span class="sug-code">${escapeHtml(r.code)}</span></div>`).join("");
+        box.style.display = results.length ? "block" : "none";
+      } catch (e) { box.style.display = "none"; }
+    }, 250);
   });
+  document.getElementById("pf-suggestions").addEventListener("click", (event) => {
+    const it = event.target.closest("[data-pf-pick]");
+    if (!it) return;
+    pfPick = it.dataset.pfPick;
+    document.getElementById("pf-add-input").value = `${it.dataset.name} (${pfPick})`;
+    document.getElementById("pf-suggestions").style.display = "none";
+    document.getElementById("pf-add-qty").focus();
+  });
+  async function pfAdd(){
+    const raw = document.getElementById("pf-add-input").value.trim();
+    const code = pfPick || (raw.match(/\d{6}/) || [raw])[0];
+    if (!code){ pfMsg("추가할 종목을 검색해서 고르세요", true); return; }
+    pfMsg(`${raw} 확인 중…`);
+    const ok = await pfPost({ action: "add", code, qty: document.getElementById("pf-add-qty").value, avg_price: document.getElementById("pf-add-avg").value });
+    if (ok){
+      const added = PF.holdings[PF.holdings.length - 1];
+      pfMsg(`추가됨: ${added.name} — 업종을 확인해 주세요. 리서치 노트·매매 가이드는 다음 정시 실행 때 생깁니다.`);
+      ["pf-add-input", "pf-add-qty", "pf-add-avg"].forEach(id => { document.getElementById(id).value = ""; });
+      pfPick = null;
+    }
+  }
+  document.getElementById("pf-add-btn").addEventListener("click", pfAdd);
+  ["pf-add-input", "pf-add-qty", "pf-add-avg"].forEach(id => document.getElementById(id).addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) pfAdd(); }));
+  document.getElementById("pf-rows").addEventListener("change", (event) => {
+    const t = event.target.closest("[data-pf-field]");
+    if (!t) return;
+    pfPost({ action: "update", symbol: t.dataset.sym, [t.dataset.pfField]: t.value }, "저장했어요 — 모든 탭에 반영됩니다");
+  });
+  document.getElementById("pf-rows").addEventListener("click", (event) => {
+    const mv = event.target.closest("[data-pf-move]");
+    if (mv){ pfPost({ action: "move", symbol: mv.dataset.sym, dir: Number(mv.dataset.pfMove) }); return; }
+    const del = event.target.closest("[data-pf-del]");
+    if (!del) return;
+    if (del.dataset.confirm !== "1"){  // 두 번 눌러 삭제
+      del.dataset.confirm = "1"; del.textContent = "정말?";
+      setTimeout(() => { del.dataset.confirm = ""; del.textContent = "삭제"; }, 3000);
+      return;
+    }
+    const name = (PF.holdings.find(h => h.symbol === del.dataset.pfDel) || {}).name || del.dataset.pfDel;
+    pfPost({ action: "remove", symbol: del.dataset.pfDel }, `${name} 삭제됨 — 기존 리서치 노트는 Obsidian에 그대로 남아요`);
+  });
+  document.querySelector('.tab-btn[data-tab="portfolio"]').addEventListener("click", loadPortfolio);
+  setTimeout(loadPortfolio, 0);  // 다른 탭(종목 분석·차트)의 보유 종목 버튼도 처음부터 포트폴리오 기준으로
+  setInterval(() => {
+    if (!document.hidden && document.querySelector('.tab-panel[data-tab-panel="portfolio"]').classList.contains("active")) loadPortfolio();
+  }, 60 * 1000);
 
   function caLayerOn(layer){
     const el = document.querySelector(`#ca-toggles input[data-layer="${layer}"]`);
@@ -2815,7 +3177,6 @@
     document.getElementById("ca-facts").innerHTML = "";
     document.getElementById("ca-plan").innerHTML = "";
     container.innerHTML = '<div class="analysis-loading">차트 불러오는 중…</div>';
-    caAnalyzeButton.disabled = true;
     try {
       const resp = await fetch(`${ANALYSIS_ORIGIN}/chart-data?symbol=${encodeURIComponent(caTarget.code)}&period=${caPeriod}`, { signal: AbortSignal.timeout(15000) });
       const data = await resp.json();
@@ -2824,7 +3185,6 @@
       const m = data.summary;
       document.getElementById("ca-latest").innerHTML = `${escapeHtml(m.date)} ${m.partial ? "현재가 (장중)" : "종가"} ${caPrice(m.last)} <span style="color:${m.pct_1d >= 0 ? CA_UP : CA_DOWN}">${m.pct_1d >= 0 ? "+" : ""}${m.pct_1d.toFixed(2)}%</span>`;
       renderChartAnalysis();
-      caAnalyzeButton.disabled = false;
     } catch (e) {
       caData = null;
       container.innerHTML = `<div class="analysis-error">${escapeHtml(e.message)}<br>Mac에서 오피스 로컬 서버(office_analysis_server.py)가 켜져 있는지 확인해주세요.</div>`;
@@ -2832,80 +3192,19 @@
   }
 
   function selectChartStock(target){
+    if (caTarget && caTarget.code === target.code && caData) return;  // 같은 종목 재선택이면 다시 안 그린다
     caTarget = target;
-    caInput.value = target.name;
-    caSuggestions.style.display = "none";
-    document.querySelectorAll("#ca-watchlist .stock-btn").forEach(b => b.classList.toggle("active", b.dataset.code === target.code));
-    document.getElementById("ca-result").innerHTML = "";
     loadChartAnalysisData();
   }
-
-  caInput.addEventListener("input", () => {
-    clearTimeout(caSearchTimer);
-    const query = caInput.value.trim();
-    caSearchTimer = setTimeout(async () => {
-      if (!query){ caSuggestions.style.display = "none"; return; }
-      try {
-        const resp = await fetch(`${ANALYSIS_ORIGIN}/search?q=${encodeURIComponent(query)}`, { signal: AbortSignal.timeout(5000) });
-        const data = await resp.json();
-        const results = (data.ok && data.results) || [];
-        caSuggestions.innerHTML = results.length
-          ? results.map(r => `<div class="sug-item" data-name="${escapeHtml(r.name)}" data-code="${escapeHtml(r.code)}"><span>${escapeHtml(r.name)}</span><span class="sug-code">${escapeHtml(r.code)}</span></div>`).join("")
-          : '<div class="sug-empty">일치하는 종목 없음</div>';
-        caSuggestions.style.display = "block";
-      } catch (e) {
-        caSuggestions.style.display = "none";
-      }
-    }, 250);
-  });
-  caInput.addEventListener("keydown", ev => {
-    if (ev.key !== "Enter") return;
-    const first = caSuggestions.querySelector(".sug-item[data-code]");
-    const raw = caInput.value.trim();
-    if (first) selectChartStock({ name: first.dataset.name, code: first.dataset.code });
-    else if (RAW_CODE_RE.test(raw)) selectChartStock({ name: raw.toUpperCase(), code: raw.toUpperCase() });
-  });
-  caSuggestions.addEventListener("click", ev => {
-    const item = ev.target.closest(".sug-item[data-code]");
-    if (item) selectChartStock({ name: item.dataset.name, code: item.dataset.code });
-  });
-  document.addEventListener("click", ev => {
-    if (!ev.target.closest("#ca-search-input") && !ev.target.closest("#ca-suggestions")) caSuggestions.style.display = "none";
-  });
 
   document.querySelectorAll("#ca-periods button").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#ca-periods button").forEach(b => b.classList.toggle("active", b === btn));
       caPeriod = btn.dataset.period;
-      document.getElementById("ca-result").innerHTML = "";
       loadChartAnalysisData();
     });
   });
   document.querySelectorAll("#ca-toggles input").forEach(el => el.addEventListener("change", renderChartAnalysis));
-
-  caAnalyzeButton.addEventListener("click", async () => {
-    if (!caTarget) return;
-    const el = document.getElementById("ca-result");
-    el.innerHTML = '<div class="analysis-loading">차트 데이터로 해석 작성 중… (10~40초 소요)</div>';
-    caAnalyzeButton.disabled = true;
-    try {
-      const resp = await fetch(`${ANALYSIS_ORIGIN}/chart-analysis?symbol=${encodeURIComponent(caTarget.code)}&name=${encodeURIComponent(caTarget.name)}&period=${caPeriod}`, { signal: AbortSignal.timeout(90000) });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) throw new Error(data.error || "분석 실패");
-      el.innerHTML = `<div class="chat-feed">${data.bubbles.map(b => `
-        <div class="chat-bubble">
-          <div class="avatar">${escapeHtml(b.emoji || "🙂")}</div>
-          <div class="bubble-body">
-            <div class="bubble-head"><span class="name">${escapeHtml(b.name || "")}</span><span class="role">${escapeHtml(b.role || "")}</span>${bubbleTagHTML(b)}</div>
-            <div class="bubble-text">${escapeHtml(b.text || "")}</div>
-          </div>
-        </div>`).join("")}</div>`;
-    } catch (e) {
-      el.innerHTML = `<div class="analysis-error">해석하지 못했습니다 — ${escapeHtml(e.message)}</div>`;
-    } finally {
-      caAnalyzeButton.disabled = !caData;
-    }
-  });
 
   // ---- 📄 리포트 탭 — office_analysis_server.py의 /reports, /report-file, /report-highlights.
   // stock-dashboard(Streamlit)의 PDF 업로드/열람/OCR 요약을 부서현황판에 통합(2026-09-23) —
@@ -3512,7 +3811,7 @@
     if (!document.hidden && document.querySelector('.tab-panel[data-tab-panel="news"]').classList.contains("active")) loadNews();
   }, 5 * 60 * 1000);
   // office.html#reports 처럼 주소로 탭을 바로 연다
-  document.querySelector(`.tab-btn[data-tab="${CSS.escape(location.hash.slice(1))}"]`)?.click();
+  document.querySelector(`.tab-btn[data-tab="${CSS.escape(location.hash.slice(1) === "chart-analysis" ? "analysis" : location.hash.slice(1))}"]`)?.click();  // 차트 분석은 종목 분석에 통합(2026-12-02)
 
   refresh();
   setInterval(refresh, 4000);
