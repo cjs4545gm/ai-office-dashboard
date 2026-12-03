@@ -1103,6 +1103,31 @@
   svg line[stroke="#262a35"]{ stroke:#e5e8eb; }
   svg text[stroke="#0f1116"]{ stroke:#ffffff; }
   svg rect[fill="#0f1116"]{ fill:#ffffff; stroke:#e5e8eb; }
+  /* ── 전략 탭 (2026-12-03) — 매일/매주/매달 전략, 데이터는 분석서버 GET /strategy-plan ── */
+  .stp-seg{ display:inline-flex; gap:4px; padding:4px; border-radius:12px; background:var(--wall-3); border:1px solid var(--line); margin:0 4px 14px; }
+  .stp-seg button{ border:0; background:transparent; color:var(--muted); font:600 14px var(--sans, inherit); padding:8px 20px; border-radius:9px; cursor:pointer; }
+  .stp-seg button[aria-pressed="true"]{ background:var(--wall-2); color:var(--cream); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .stp-hero{ display:flex; gap:16px; align-items:flex-start; }
+  .stp-stance{ flex:none; padding:6px 14px; border-radius:999px; font-weight:700; font-size:14px; background:var(--wall-3); color:var(--cream); }
+  .stp-stance[data-s="방어"]{ background:#e8f3ff; color:#1b64da; } .stp-stance[data-s="중립"]{ background:#f2f4f6; color:#4e5968; } .stp-stance[data-s="공격"]{ background:#ffe3e6; color:#d22030; }
+  .stp-headline{ font-size:20px; font-weight:700; color:var(--cream); line-height:1.4; }
+  .stp-summary{ margin-top:8px; color:var(--muted); line-height:1.7; font-size:14px; }
+  .stp-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .stp-card{ border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--wall-2); }
+  .stp-card h3{ margin:0 0 8px; font-size:15px; display:flex; gap:8px; align-items:center; color:var(--cream); }
+  .stp-act{ font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--wall-3); color:var(--muted); }
+  .stp-act[data-a="분할매수"]{ background:#ffe3e6; color:#d22030; } .stp-act[data-a="분할매도"]{ background:#e8f3ff; color:#1b64da; } .stp-act[data-a="유지"]{ background:#e6f7ee; color:#0e8a43; }
+  .stp-card p{ margin:6px 0 0; font-size:13.5px; line-height:1.65; color:var(--cream); }
+  .stp-card p.basis{ color:var(--muted); font-size:12.5px; }
+  .stp-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .stp-list li{ font-size:13.5px; line-height:1.6; color:var(--cream); padding:10px 12px; border-radius:10px; background:var(--wall-3); }
+  .stp-list li small{ display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+  .stp-cols{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:820px){ .stp-cols{ grid-template-columns:1fr; } }
+  .stp-meta{ font-size:12px; color:var(--muted); line-height:1.6; }
+  .stp-refresh{ border:1px solid var(--line); background:var(--wall-2); color:var(--cream); border-radius:10px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .stp-refresh:disabled{ opacity:.5; cursor:default; }
+  .stp-stale{ margin:0 4px 14px; padding:10px 14px; border-radius:12px; background:#fff6e5; color:#9a5b00; font-size:13px; }
 </style>
 </head>
 <body>
@@ -1126,6 +1151,7 @@
     <button class="tab-btn" type="button" data-tab="dashboard">대시보드</button>
     <button class="tab-btn" type="button" data-tab="portfolio">포트폴리오</button>
     <button class="tab-btn" type="button" data-tab="risk">리스크</button>
+    <button class="tab-btn" type="button" data-tab="strategy">전략</button>
     <button class="tab-btn" type="button" data-tab="ai-chat" id="ai-chat-tab-btn">AI 채팅</button>
     <button class="tab-btn" type="button" data-tab="analysis">종목 분석</button>
     <button class="tab-btn" type="button" data-tab="live-prices">시세</button>
@@ -1294,6 +1320,15 @@
     <div class="dept-head"><h2>경보 피드</h2><span class="dept-desc">카이·노바·제이드 — 포트폴리오·리스크 본부가 낸 경보 전체(제이드 교차확인 전 원본), 새 경보가 뜨면 자동으로 추가됩니다</span></div>
     <div id="risk-alerts"><div class="panel-empty">현재 감지된 경보 없음</div></div>
   </div>
+  </div>
+
+  <div class="tab-panel" data-tab-panel="strategy">
+  <div class="stp-seg" role="group" aria-label="전략 기간">
+    <button type="button" data-stp="daily" aria-pressed="true">매일</button>
+    <button type="button" data-stp="weekly" aria-pressed="false">매주</button>
+    <button type="button" data-stp="monthly" aria-pressed="false">매달</button>
+  </div>
+  <div id="stp-body"><div class="strategy-panel-full"><div class="panel-empty">불러오는 중…</div></div></div>
   </div>
 
   <div class="tab-panel" data-tab-panel="ai-chat">
@@ -3810,6 +3845,85 @@
   setInterval(() => {
     if (!document.hidden && document.querySelector('.tab-panel[data-tab-panel="news"]').classList.contains("active")) loadNews();
   }, 5 * 60 * 1000);
+  // ---- 전략 탭 (2026-12-03) — 매일/매주/매달 전략. 생성은 strategy_plan.py(매시 launchd, 기간이 바뀌면 새로 생성) ----
+  const STP = { h: "daily", data: null, poll: null };
+  const STP_NAME = { daily: "매일", weekly: "매주", monthly: "매달" };
+  function stpTime(iso){ try { const d = new Date(iso); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; } catch { return iso; } }
+  function renderStrategy(){
+    const el = document.getElementById("stp-body");
+    document.querySelectorAll("[data-stp]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stp === STP.h)));
+    const d = STP.data;
+    if (!d){ return; }
+    const p = d.plans[STP.h], running = d.running.includes(STP.h), err = d.errors[STP.h];
+    const btn = `<button type="button" class="stp-refresh" data-stp-refresh ${running ? "disabled" : ""}>${running ? "만드는 중… (1~5분)" : "다시 만들기"}</button>`;
+    if (!p){
+      el.innerHTML = `<div class="strategy-panel-full"><div class="dept-head"><h2>${STP_NAME[STP.h]} 전략</h2>${btn}</div>
+        <div class="panel-empty">${running ? "AI가 실제 데이터를 모아 전략을 만드는 중이에요." : "아직 만들어진 전략이 없어요. 매시 자동 생성되며, 지금 바로 만들려면 '다시 만들기'를 누르세요."}${err ? `<br>지난 시도 실패: ${escapeHtml(err)}` : ""}</div></div>`;
+      return;
+    }
+    const stale = p.period !== d.current[STP.h];
+    const e = escapeHtml;
+    el.innerHTML = `
+      ${stale ? `<div class="stp-stale">지난 기간(${e(p.period_label)}) 전략이에요. 새 기간 전략은 다음 정시 실행 때 자동으로 만들어져요${running ? " — 지금 만드는 중" : ""}.</div>` : ""}
+      ${p.unverified?.length ? `<div class="analysis-error" style="margin:0 4px 14px">⚠ 입력 데이터에서 확인되지 않은 수치: ${e(p.unverified.join(", "))} — 해당 내용은 직접 확인하세요.</div>` : ""}
+      ${err ? `<div class="analysis-error" style="margin:0 4px 14px">다시 만들기 실패: ${e(err)}</div>` : ""}
+      <div class="strategy-panel-full">
+        <div class="dept-head"><h2>${STP_NAME[STP.h]} 전략 · ${e(p.period_label)}</h2>${btn}</div>
+        <div class="stp-hero"><span class="stp-stance" data-s="${e(p.stance)}">${e(p.stance)}</span>
+          <div><div class="stp-headline">${e(p.headline)}</div><div class="stp-summary">${e(p.summary || "")}</div></div></div>
+      </div>
+      <div class="strategy-panel-full">
+        <div class="dept-head"><h2>종목별 대응</h2><span class="dept-desc">보유 종목 전부 · 포트폴리오 탭 기준</span></div>
+        <div class="stp-grid">${(p.positions || []).map(x => `<div class="stp-card"><h3>${e(x.name)} <span class="stp-act" data-a="${e(x.action)}">${e(x.action)}</span></h3>
+          <p>${e(x.plan)}</p><p class="basis">근거 · ${e(x.basis || "")}</p></div>`).join("")}</div>
+      </div>
+      <div class="strategy-panel-full">
+        <div class="dept-head"><h2>실행할 일</h2></div>
+        <ul class="stp-list">${(p.actions || []).map(a => `<li><b>${e(a.title)}</b> — ${e(a.detail)}<small>⏱ ${e(a.when || "")}</small></li>`).join("")}</ul>
+      </div>
+      <div class="strategy-panel-full">
+        <div class="dept-head"><h2>시나리오</h2><span class="dept-desc">이런 상황이면 → 이렇게</span></div>
+        <ul class="stp-list">${(p.scenarios || []).map(x => `<li><b>${e(x.if)}</b><small>→ ${e(x.then)}</small></li>`).join("")}</ul>
+      </div>
+      <div class="stp-cols" style="margin:0 4px">
+        <div class="strategy-panel-full" style="margin:0 0 14px"><div class="dept-head"><h2>지켜볼 것</h2></div>
+          <ul class="stp-list">${(p.watch || []).map(w => `<li>${e(w)}</li>`).join("")}</ul></div>
+        <div class="strategy-panel-full" style="margin:0 0 14px"><div class="dept-head"><h2>하지 말 것</h2></div>
+          <ul class="stp-list">${(p.avoid || []).map(w => `<li>🚫 ${e(w)}</li>`).join("")}</ul></div>
+      </div>
+      <div class="strategy-panel-full"><div class="stp-meta">${stpTime(p.generated_at)} 생성 · ${e(p.provider || "")} · 사용 데이터: ${e((p.sources || []).join(", "))}<br>
+        AI가 위 실제 데이터만 근거로 작성하고, 글 속 수치는 입력 데이터와 자동 대조해요. 투자 판단의 참고용이며 최종 결정은 직접 하세요.</div></div>`;
+  }
+  async function loadStrategy(){
+    const el = document.getElementById("stp-body");
+    if (IS_PUBLIC_MIRROR){ el.innerHTML = '<div class="strategy-panel-full"><div class="panel-empty">공개 페이지에는 표시하지 않습니다 — Mac의 로컬 현황판(localhost:8767)에서 확인하세요</div></div>'; return; }
+    try {
+      const r = await fetch(`${ANALYSIS_ORIGIN}/strategy-plan`, { signal: AbortSignal.timeout(15000) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || "요청 실패");
+      STP.data = d;
+      renderStrategy();
+      clearTimeout(STP.poll);
+      if (d.running.length) STP.poll = setTimeout(loadStrategy, 5000);
+    } catch (e) {
+      el.innerHTML = `<div class="strategy-panel-full"><div class="panel-empty">분석 서버(127.0.0.1:8769)에서 전략을 받지 못했습니다 — ${escapeHtml(e.message)}</div></div>`;
+    }
+  }
+  document.querySelector('[data-tab-panel="strategy"]').addEventListener("click", async ev => {
+    const seg = ev.target.closest("[data-stp]");
+    if (seg){ STP.h = seg.dataset.stp; renderStrategy(); return; }
+    if (ev.target.closest("[data-stp-refresh]")){
+      ev.target.disabled = true;
+      try {
+        await fetch(`${ANALYSIS_ORIGIN}/strategy-plan`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ horizon: STP.h }) });
+      } catch {}
+      loadStrategy();
+    }
+  });
+  document.querySelector('.tab-btn[data-tab="strategy"]').addEventListener("click", loadStrategy);
+  setInterval(() => {
+    if (!document.hidden && document.querySelector('.tab-panel[data-tab-panel="strategy"]').classList.contains("active")) loadStrategy();
+  }, 10 * 60 * 1000);
   // office.html#reports 처럼 주소로 탭을 바로 연다
   document.querySelector(`.tab-btn[data-tab="${CSS.escape(location.hash.slice(1) === "chart-analysis" ? "analysis" : location.hash.slice(1))}"]`)?.click();  // 차트 분석은 종목 분석에 통합(2026-12-02)
 
