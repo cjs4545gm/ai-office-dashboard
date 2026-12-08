@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T11:31:53",
+  "updated_at": "2026-12-08T11:38:41",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-08T11:23:27",
+      "since": "2026-12-08T11:38:41",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -197,7 +197,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "done",
-      "since": "2026-12-08T11:23:27",
+      "since": "2026-12-08T11:38:41",
       "last_action": "작업 완료"
     },
     "ivy": {
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-08T11:31:53",
+      "since": "2026-12-08T11:36:55",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-08T11:31:53",
+      "since": "2026-12-08T11:36:55",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-08T11:31:53",
+      "since": "2026-12-08T11:36:55",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -246,22 +246,6 @@
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-08T10:10:08",
-      "employee": "nova",
-      "name": "노바",
-      "role": "금리·환율·지수 매크로 감지",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-08T10:10:09",
-      "employee": "jade",
-      "name": "제이드",
-      "role": "투자 리스크 승인 총괄",
-      "status": "working",
-      "action": "작업 중"
-    },
     {
       "time": "2026-12-08T10:10:09",
       "employee": "vera",
@@ -640,6 +624,22 @@
     },
     {
       "time": "2026-12-08T11:23:27",
+      "employee": "leo",
+      "name": "레오",
+      "role": "매수·매도 의견 통합",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-08T11:38:37",
+      "employee": "leo",
+      "name": "레오",
+      "role": "매수·매도 의견 통합",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-08T11:38:41",
       "employee": "leo",
       "name": "레오",
       "role": "매수·매도 의견 통합",
