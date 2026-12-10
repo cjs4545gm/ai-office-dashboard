@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T02:20:52",
+  "updated_at": "2026-12-10T02:25:55",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-10T02:10:14",
+      "since": "2026-12-10T02:24:45",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -196,9 +196,9 @@
       "emoji": "📈",
       "room": "portfolio",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-10T02:10:13",
-      "last_action": "대기"
+      "status": "done",
+      "since": "2026-12-10T02:24:45",
+      "last_action": "작업 완료"
     },
     "ivy": {
       "name": "아이비",
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-10T02:20:52",
+      "since": "2026-12-10T02:25:55",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-10T02:20:52",
+      "since": "2026-12-10T02:25:55",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-10T02:20:52",
+      "since": "2026-12-10T02:25:55",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -246,22 +246,6 @@
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-10T01:10:13",
-      "employee": "vera",
-      "name": "베라",
-      "role": "리서치 총괄·품질 검수",
-      "status": "done",
-      "action": "작업 완료"
-    },
-    {
-      "time": "2026-12-10T01:10:13",
-      "employee": "kai",
-      "name": "카이",
-      "role": "이상거래·급락 감지 · 수급이탈 원인 추적",
-      "status": "done",
-      "action": "작업 완료"
-    },
     {
       "time": "2026-12-10T01:10:13",
       "employee": "nova",
@@ -643,6 +627,22 @@
       "employee": "jade",
       "name": "제이드",
       "role": "투자 리스크 승인 총괄",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-10T02:24:41",
+      "employee": "leo",
+      "name": "레오",
+      "role": "매수·매도 의견 통합",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-10T02:24:45",
+      "employee": "leo",
+      "name": "레오",
+      "role": "매수·매도 의견 통합",
       "status": "done",
       "action": "작업 완료"
     }
