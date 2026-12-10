@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T02:00:41",
+  "updated_at": "2026-12-10T02:05:44",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -10,7 +10,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-10T01:05:13",
+      "since": "2026-12-10T02:05:13",
       "last_action": "작업 완료"
     },
     "bri": {
@@ -21,7 +21,7 @@
       "room": "research",
       "automated": true,
       "status": "done",
-      "since": "2026-12-10T01:05:13",
+      "since": "2026-12-10T02:05:13",
       "last_action": "작업 완료"
     },
     "nix": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-10T02:00:14",
+      "since": "2026-12-10T02:05:13",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -175,7 +175,7 @@
       "room": "performance",
       "automated": true,
       "status": "error",
-      "since": "2026-12-10T01:34:27",
+      "since": "2026-12-10T02:04:30",
       "last_action": "오류"
     },
     "sage": {
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-10T02:00:41",
+      "since": "2026-12-10T02:05:44",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-10T02:00:41",
+      "since": "2026-12-10T02:05:44",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-10T02:00:41",
+      "since": "2026-12-10T02:05:44",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -241,59 +241,11 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-10T01:04:51",
+      "since": "2026-12-10T02:04:51",
       "last_action": "작업 완료"
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-10T01:00:13",
-      "employee": "callie",
-      "name": "캘리",
-      "role": "시장 이벤트·공시 일정 관리",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-10T01:00:15",
-      "employee": "callie",
-      "name": "캘리",
-      "role": "시장 이벤트·공시 일정 관리",
-      "status": "done",
-      "action": "작업 완료"
-    },
-    {
-      "time": "2026-12-10T01:00:15",
-      "employee": "hank",
-      "name": "행크",
-      "role": "시장 데이터 품질 총괄",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-10T01:00:15",
-      "employee": "hank",
-      "name": "행크",
-      "role": "시장 데이터 품질 총괄",
-      "status": "done",
-      "action": "작업 완료"
-    },
-    {
-      "time": "2026-12-10T01:04:09",
-      "employee": "rewind",
-      "name": "리와인드",
-      "role": "성과 측정·결산 운영",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-10T01:04:09",
-      "employee": "rewind",
-      "name": "리와인드",
-      "role": "성과 측정·결산 운영",
-      "status": "error",
-      "action": "오류"
-    },
     {
       "time": "2026-12-10T01:05:06",
       "employee": "bri",
@@ -643,6 +595,54 @@
       "employee": "hank",
       "name": "행크",
       "role": "시장 데이터 품질 총괄",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-10T02:04:30",
+      "employee": "rewind",
+      "name": "리와인드",
+      "role": "성과 측정·결산 운영",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-10T02:04:30",
+      "employee": "rewind",
+      "name": "리와인드",
+      "role": "성과 측정·결산 운영",
+      "status": "error",
+      "action": "오류"
+    },
+    {
+      "time": "2026-12-10T02:05:07",
+      "employee": "bri",
+      "name": "브리",
+      "role": "데일리 시장 시그널 분석",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-10T02:05:13",
+      "employee": "bri",
+      "name": "브리",
+      "role": "데일리 시장 시그널 분석",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-10T02:05:13",
+      "employee": "oz",
+      "name": "오즈",
+      "role": "실행 자동화·예외 대응 총괄",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-10T02:05:13",
+      "employee": "oz",
+      "name": "오즈",
+      "role": "실행 자동화·예외 대응 총괄",
       "status": "done",
       "action": "작업 완료"
     }
