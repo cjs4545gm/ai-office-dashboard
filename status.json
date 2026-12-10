@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T02:41:03",
+  "updated_at": "2026-12-10T08:24:37",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-10T02:40:08",
+      "since": "2026-12-10T08:24:37",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -241,19 +241,11 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-10T02:04:51",
+      "since": "2026-12-10T08:24:37",
       "last_action": "작업 완료"
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-10T01:34:27",
-      "employee": "rewind",
-      "name": "리와인드",
-      "role": "성과 측정·결산 운영",
-      "status": "working",
-      "action": "작업 중"
-    },
     {
       "time": "2026-12-10T01:34:27",
       "employee": "rewind",
@@ -645,6 +637,14 @@
       "role": "매수·매도 의견 통합",
       "status": "done",
       "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-10T08:24:37",
+      "employee": "trend_bot",
+      "name": "트렌디",
+      "role": "미국 일봉 추세추종 모의 실행",
+      "status": "done",
+      "action": "작업 완료"
     }
   ],
   "strategy_room": {
@@ -656,17 +656,13 @@
   "macro_cpi_ppi": {
     "cpi": {
       "label": "CPI(소비자물가)",
-      "as_of": "2026-10-14",
-      "reference": "Sep",
+      "as_of": "2026-12-10",
+      "reference": "Nov",
       "actual": 3.7,
-      "previous": 3.4,
-      "consensus": 3.6,
-      "next_release": "2026-12-10",
+      "previous": null,
+      "consensus": 3.7,
+      "next_release": "2027-01-13",
       "history": [
-        {
-          "reference": "Apr",
-          "actual": 3.8
-        },
         {
           "reference": "May",
           "actual": 4.2
@@ -686,11 +682,14 @@
         {
           "reference": "Sep",
           "actual": 3.7
+        },
+        {
+          "reference": "Nov",
+          "actual": 3.7
         }
       ],
       "phase": "countdown",
-      "days_until": 0,
-      "status": "risk"
+      "days_until": 34
     },
     "ppi": {
       "label": "PPI(생산자물가)",
