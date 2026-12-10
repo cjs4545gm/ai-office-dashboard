@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T22:20:43",
+  "updated_at": "2026-12-10T00:04:44",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -689,7 +689,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 1,
+      "days_until": 0,
       "status": "risk"
     },
     "ppi": {
@@ -727,7 +727,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 6,
+      "days_until": 5,
       "status": "caution"
     }
   },
