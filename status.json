@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T10:36:46",
+  "updated_at": "2026-12-11T10:41:48",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-11T10:36:46",
+      "since": "2026-12-11T10:41:48",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-11T10:36:46",
+      "since": "2026-12-11T10:41:48",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-11T10:36:46",
+      "since": "2026-12-11T10:41:48",
       "last_action": "대기"
     },
     "trend_bot": {
