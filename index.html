@@ -2342,13 +2342,58 @@
     if (!document.hidden && document.querySelector('.tab-panel[data-tab-panel="risk"]').classList.contains("active")) loadRisk();
   }, 5 * 60 * 1000);
 
+  // ---- AI 답변 대기 공용 함수 (2026-12-15) — AI 채팅·종목 분석 채팅이 같이 쓴다.
+  // 예전엔 POST 하나를 3분씩 붙잡고 기다려서, 재부팅 직후 부하 등으로 연결이 한 번 끊기면 서버는 멀쩡한데도
+  // "로컬 분석 서버(8769)에 연결할 수 없습니다"가 떴다. 이제는 POST {async, job_id}로 작업만 띄우고 2초마다
+  // GET /chat-job으로 확인한다. 잠깐 끊겨도 재시도하고, job_id를 localStorage에 남겨 새로고침 후에도 이어받는다.
+  window.newChatJobId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12));
+  window.runChatJob = async function(path, payload, jobId){
+    const ORIGIN = "http://127.0.0.1:8769", deadline = Date.now() + 7 * 60 * 1000;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const fatal = msg => Object.assign(new Error(msg), { fatal: true });
+    const DOWN = "로컬 분석 서버(8769)에 계속 연결되지 않습니다 — Mac에서 office_analysis_server.py(launchd)가 켜져 있는지 확인해주세요";
+    let netFails = 0;
+    if (payload){  // 1) 작업 띄우기 — 같은 job_id 재전송은 서버가 중복 실행하지 않으므로 네트워크 오류면 재시도
+      for (;;){
+        try {
+          const r = await fetch(`${ORIGIN}${path}`, { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...payload, async: true, job_id: jobId }), signal: AbortSignal.timeout(15000) });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.ok) throw fatal(d.error || `서버 오류 ${r.status}`);
+          break;
+        } catch (e) {
+          if (e.fatal) throw e;
+          if (++netFails >= 8) throw new Error(DOWN);
+          await sleep(4000);
+        }
+      }
+    }
+    netFails = 0;
+    for (;;){  // 2) 결과 확인
+      await sleep(2000);
+      if (Date.now() > deadline) throw new Error("시간 초과(7분) — 다시 시도하거나 다른 AI를 골라보세요");
+      let r, d;
+      try {
+        r = await fetch(`${ORIGIN}/chat-job?id=${encodeURIComponent(jobId)}`, { signal: AbortSignal.timeout(10000) });
+        d = await r.json().catch(() => ({}));
+      } catch {
+        if (++netFails >= 30) throw new Error(DOWN);
+        continue;
+      }
+      netFails = 0;
+      if (r.status === 404) throw new Error(d.error || "작업을 찾지 못함 — 다시 보내주세요");
+      if (d.status === "done") return d;
+      if (d.status === "error") throw new Error(d.error || "AI 응답 실패");
+    }
+  };
+
   // ---- 종목 분석 탭 — office_analysis_server.py(127.0.0.1:8769)에 붙는다.
   // office-local-server(8767)로 연 로컬 버전에서만 CORS가 허용된다 — 전략실과 동일한 제약.
   const ANALYSIS_ORIGIN = "http://127.0.0.1:8769";
   // 종목 분석 = 종목별 AI 채팅(2026-12-02) — POST /stock-chat이 시세·지표·뉴스·수급·재무·리서치 노트를 실제로
   // 모아 프롬프트에 붙이고, AI 채팅 탭과 같은 구독 CLI(Codex·Gemini·Claude)로 답한다.
   let WATCHLIST_STOCKS = [];  // 포트폴리오 탭 데이터를 받으면 그 목록으로 바뀐다
-  const SC_LS = "stockChat.v1", SC_LS_PROV = "stockChat.provider", SC_MAX_MSGS = 40, SC_MAX_STOCKS = 30;
+  const SC_LS = "stockChat.v1", SC_LS_PROV = "stockChat.provider", SC_LS_PENDING = "stockChat.pending", SC_MAX_MSGS = 40, SC_MAX_STOCKS = 30;
   const SC_LABEL = { codex: "Codex (ChatGPT)", gemini: "Gemini", claude: "Claude" };
   const SC_CHIPS = [
     ["차트 분석", "지금 보이는 차트를 분석해줘. 추세 → 지지·저항 → 보조지표·거래량 → 상승/하락 시나리오(어떤 가격을 넘거나 깨면 성립하는지) → 손절·익절 가이드 순서로 짧게."],
@@ -2403,7 +2448,7 @@
       const msgs = scMsgs(scTarget.code);
       scLog.innerHTML = msgs.length || busyHere ? msgs.map(m => m.role === "user"
           ? `<div class="aic-msg user">${escapeHtml(m.text)}</div>`
-          : `<div class="aic-msg ai${m.error ? " err" : ""}"><span class="aic-who">${escapeHtml(SC_LABEL[m.provider] || "AI")}${m.secs ? ` · ${m.secs}초` : ""}</span>${scMd(m.text)}${m.sources ? `<span class="sc-src">근거 데이터: ${escapeHtml(m.sources.join(" · ") || "없음")}${m.data_at ? ` (${escapeHtml(m.data_at)} 수집)` : ""}</span>` : ""}</div>`).join("")
+          : `<div class="aic-msg ai${m.error ? " err" : ""}"><span class="aic-who">${escapeHtml(SC_LABEL[m.provider] || "AI")}${m.fallbackFrom ? ` (${escapeHtml(SC_LABEL[m.fallbackFrom] || m.fallbackFrom)} 실패 → 대신 답변)` : ""}${m.secs ? ` · ${m.secs}초` : ""}</span>${scMd(m.text)}${m.sources ? `<span class="sc-src">근거 데이터: ${escapeHtml(m.sources.join(" · ") || "없음")}${m.data_at ? ` (${escapeHtml(m.data_at)} 수집)` : ""}</span>` : ""}</div>`).join("")
           + (busyHere ? `<div class="aic-msg ai"><span class="aic-who">${escapeHtml(SC_LABEL[scProvider])}</span>종목 데이터 모으고 답변 작성 중…</div>` : "")
         : '<div class="panel-empty">아래 버튼으로 바로 물어보거나 직접 질문을 입력하세요</div>';
       scLog.scrollTop = scLog.scrollHeight;
@@ -2428,23 +2473,25 @@
     const entry = scStore[target.code] || (scStore[target.code] = { name: target.name, msgs: [] });
     entry.msgs.push({ role: "user", text }); entry.at = Date.now();
     if (text === scInput.value.trim()) scInput.value = "";
-    scBusy = target.code; scSave(); renderStockChat();
+    const pending = { job: window.newChatJobId(), code: target.code, provider: asked, started };
+    localStorage.setItem(SC_LS_PENDING, JSON.stringify(pending));
+    await scWait(pending, { provider: asked, web: document.getElementById("sc-web").checked, symbol: target.code, name: target.name, period: caPeriod,
+      messages: entry.msgs.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, text: m.text })) });
+  }
+
+  // payload가 null이면 새로고침 전에 띄운 작업을 이어받는다
+  async function scWait(pending, payload){
+    const entry = scStore[pending.code] || (scStore[pending.code] = { name: pending.code, msgs: [] });
+    scBusy = pending.code; scSave(); renderStockChat();
     try {
-      const r = await fetch(`${ANALYSIS_ORIGIN}/stock-chat`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ provider: asked, web: document.getElementById("sc-web").checked, symbol: target.code, name: target.name, period: caPeriod,
-          messages: entry.msgs.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, text: m.text })) }),
-        signal: AbortSignal.timeout(180000),
-      });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok || !data.ok) throw new Error(data.error || `서버 오류 ${r.status}`);
-      entry.msgs.push({ role: "ai", provider: data.provider, text: data.answer, secs: Math.round((Date.now() - started) / 1000),
+      const data = await window.runChatJob("/stock-chat", payload, pending.job);
+      entry.msgs.push({ role: "ai", provider: data.provider, fallbackFrom: data.provider !== pending.provider ? pending.provider : undefined,
+                        text: data.answer, secs: Math.round((Date.now() - pending.started) / 1000),
                         sources: data.sources || [], data_at: data.data_at });
     } catch (e) {
-      const msg = e.name === "TimeoutError" ? "시간 초과(3분) — 다시 시도하거나 다른 AI를 골라보세요"
-        : e instanceof TypeError ? "로컬 분석 서버(8769)에 연결할 수 없습니다 — Mac에서 office_analysis_server.py가 켜져 있는지 확인해주세요" : e.message;
-      entry.msgs.push({ role: "ai", provider: asked, text: msg, error: true });
+      entry.msgs.push({ role: "ai", provider: pending.provider, text: e.message, error: true });
     } finally {
+      localStorage.removeItem(SC_LS_PENDING);
       entry.msgs = entry.msgs.slice(-SC_MAX_MSGS); entry.at = Date.now();
       scBusy = null; scSave(); renderStockChat();
     }
@@ -2467,6 +2514,12 @@
   scInput.addEventListener("keydown", e => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); sendStockChat(); }
   });
+  (function resumeStockChat(){  // 답변 기다리던 중 새로고침했으면 같은 작업을 이어받는다
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(SC_LS_PENDING) || "null"); } catch {}
+    if (p && p.job && p.code && Date.now() - p.started < 8 * 60 * 1000) scWait(p, null);
+    else localStorage.removeItem(SC_LS_PENDING);
+  })();
   document.getElementById("sc-clear").addEventListener("click", () => {
     if (!scTarget || scBusy) return; delete scStore[scTarget.code]; scSave(); renderStockChat();
   });
@@ -3939,7 +3992,7 @@
     if (location.hostname.endsWith("github.io")){ btn.hidden = true; return; }  // 로컬 서버가 있어야만 동작
     const ANALYSIS_ORIGIN = "http://127.0.0.1:8769";
     const escapeHtml = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const LS_KEY = "aiChat.v1", LS_PROV = "aiChat.provider";
+    const LS_KEY = "aiChat.v1", LS_PROV = "aiChat.provider", LS_PENDING = "aiChat.pending";
     const LABEL = { codex: "Codex (ChatGPT)", gemini: "Gemini", claude: "Claude" };
     let msgs = [];
     try { msgs = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch { msgs = []; }
@@ -3959,7 +4012,7 @@
     function render(){
       logEl.innerHTML = msgs.length ? msgs.map(m => m.role === "user"
           ? `<div class="aic-msg user">${escapeHtml(m.text)}</div>`
-          : `<div class="aic-msg ai${m.error ? " err" : ""}"><span class="aic-who">${escapeHtml(LABEL[m.provider] || "AI")}${m.secs ? ` · ${m.secs}초` : ""}</span>${md(m.text)}</div>`).join("")
+          : `<div class="aic-msg ai${m.error ? " err" : ""}"><span class="aic-who">${escapeHtml(LABEL[m.provider] || "AI")}${m.fallbackFrom ? ` (${escapeHtml(LABEL[m.fallbackFrom] || m.fallbackFrom)} 실패 → 대신 답변)` : ""}${m.secs ? ` · ${m.secs}초` : ""}</span>${md(m.text)}</div>`).join("")
         + (busy ? `<div class="aic-msg ai"><span class="aic-who">${escapeHtml(LABEL[provider])}</span>답변 작성 중…</div>` : "")
         : '<div class="panel-empty">위에서 AI를 고르고 질문을 보내보세요</div>';
       logEl.scrollTop = logEl.scrollHeight;
@@ -3974,23 +4027,24 @@
     async function send(){
       const text = input.value.trim();
       if (!text || busy) return;
-      msgs.push({ role: "user", text }); input.value = ""; busy = true; save(); render();
-      const started = Date.now(), asked = provider;
+      msgs.push({ role: "user", text }); input.value = ""; save();
+      const pending = { job: window.newChatJobId(), provider, started: Date.now() };
+      localStorage.setItem(LS_PENDING, JSON.stringify(pending));
+      await wait(pending, { provider, web: document.getElementById("aic-web").checked,
+        messages: msgs.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, text: m.text })) });
+    }
+
+    // payload가 null이면 새로고침 전에 띄운 작업을 이어받는다 (2026-12-15)
+    async function wait(pending, payload){
+      busy = true; render();
       try {
-        const r = await fetch(`${ANALYSIS_ORIGIN}/ai-chat`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ provider: asked, web: document.getElementById("aic-web").checked,
-            messages: msgs.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, text: m.text })) }),
-          signal: AbortSignal.timeout(180000),
-        });
-        const data = await r.json().catch(() => ({}));
-        if (!r.ok || !data.ok) throw new Error(data.error || `서버 오류 ${r.status}`);
-        msgs.push({ role: "ai", provider: data.provider, text: data.answer, secs: Math.round((Date.now() - started) / 1000) });
+        const data = await window.runChatJob("/ai-chat", payload, pending.job);
+        msgs.push({ role: "ai", provider: data.provider, fallbackFrom: data.provider !== pending.provider ? pending.provider : undefined,
+                    text: data.answer, secs: Math.round((Date.now() - pending.started) / 1000) });
       } catch (e) {
-        const msg = e.name === "TimeoutError" ? "시간 초과(3분) — 다시 시도하거나 다른 AI를 골라보세요"
-          : e instanceof TypeError ? "로컬 분석 서버(8769)에 연결할 수 없습니다" : e.message;
-        msgs.push({ role: "ai", provider: asked, text: msg, error: true });
+        msgs.push({ role: "ai", provider: pending.provider, text: e.message, error: true });
       } finally {
+        localStorage.removeItem(LS_PENDING);
         busy = false; save(); render();
       }
     }
@@ -4006,6 +4060,10 @@
       if (busy) return; msgs = []; save(); render();
     });
     render();
+    let pend = null;  // 답변 기다리던 중 새로고침했으면 같은 작업을 이어받는다
+    try { pend = JSON.parse(localStorage.getItem(LS_PENDING) || "null"); } catch {}
+    if (pend && pend.job && Date.now() - pend.started < 8 * 60 * 1000) wait(pend, null);
+    else localStorage.removeItem(LS_PENDING);
   })();
 </script>
 </body>
