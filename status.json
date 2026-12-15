@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T12:45:31",
+  "updated_at": "2026-12-15T12:50:33",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -207,9 +207,9 @@
       "emoji": "🧭",
       "room": "portfolio",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-15T12:45:31",
-      "last_action": "대기"
+      "status": "working",
+      "since": "2026-12-15T12:50:33",
+      "last_action": "작업 중"
     },
     "max": {
       "name": "맥스",
@@ -218,9 +218,9 @@
       "emoji": "🛡️",
       "room": "portfolio",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-15T12:45:31",
-      "last_action": "대기"
+      "status": "working",
+      "since": "2026-12-15T12:50:33",
+      "last_action": "작업 중"
     },
     "rina": {
       "name": "리나",
@@ -229,9 +229,9 @@
       "emoji": "🧘",
       "room": "portfolio",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-15T12:45:31",
-      "last_action": "대기"
+      "status": "working",
+      "since": "2026-12-15T12:50:33",
+      "last_action": "작업 중"
     },
     "trend_bot": {
       "name": "트렌디",
