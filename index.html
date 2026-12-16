@@ -622,6 +622,11 @@
   .highlight-tile .highlight-label{ font-family:var(--mono); font-size:10px; color:var(--muted); }
   .highlight-tile .highlight-value{ font-weight:700; font-size:14px; margin-top:2px; }
   .report-ocr-note{ font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:8px; }
+  .report-ai{ background:var(--wall); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .report-ai-head{ display:flex; align-items:center; gap:8px; margin-bottom:10px; font-weight:700; font-size:14px; }
+  .report-ai-head .report-ai-title{ font-family:var(--mono); font-size:11px; color:var(--muted); font-weight:400; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+  .report-ai .aic-log{ max-height:46vh; max-width:none; }
+  .report-ai .aic-form{ max-width:none; }
   #report-pdf-frame iframe{ width:100%; height:760px; border:1px solid var(--line); border-radius:8px; display:block; }
 
   /* 📰 오늘의 주요뉴스 (대시보드 탭) */
@@ -1457,6 +1462,25 @@
       <div class="reports-list" id="reports-list"><div class="panel-empty">불러오는 중…</div></div>
       <div class="reports-viewer">
         <div id="report-highlights"><div class="panel-empty">왼쪽에서 리포트를 선택해주세요</div></div>
+        <div class="report-ai" id="report-ai" hidden>
+          <div class="report-ai-head">🤖 AI 요약·질문 <span class="report-ai-title" id="rc-title"></span></div>
+          <div class="aic-bar">
+            <div class="sc-providers" id="rc-providers" role="radiogroup" aria-label="리포트 요약 AI 선택">
+              <button type="button" class="stock-btn" data-provider="codex" role="radio">Codex (ChatGPT)</button>
+              <button type="button" class="stock-btn" data-provider="gemini" role="radio">Gemini</button>
+              <button type="button" class="stock-btn" data-provider="claude" role="radio">Claude</button>
+            </div>
+            <label class="aic-web" title="끄면 리포트 본문만 근거로 답합니다"><input type="checkbox" id="rc-web"> 웹검색(최신 상황 보충)</label>
+            <button type="button" class="aic-clear" id="rc-clear">이 리포트 대화 지우기</button>
+          </div>
+          <div class="sc-chips" id="rc-chips"></div>
+          <div class="aic-log" id="rc-log" aria-live="polite"></div>
+          <div class="strategy-form aic-form">
+            <textarea id="rc-input" maxlength="8000" aria-label="선택한 리포트에 대해 AI에게 질문" placeholder="이 리포트에 대해 물어보세요 (Enter 전송 · Shift+Enter 줄바꿈)"></textarea>
+            <button id="rc-send" type="button">보내기</button>
+          </div>
+          <div class="strategy-hint">리포트 PDF 본문(최대 3만 자)을 AI에게 함께 보내 요약합니다. 처음 여는 리포트는 글자 읽기에 수십 초가 더 걸리고, 대화는 리포트별로 이 브라우저에만 저장됩니다.</div>
+        </div>
         <div id="report-pdf-frame"></div>
       </div>
     </div>
@@ -3373,6 +3397,7 @@
     document.querySelectorAll(".report-row").forEach(row => row.classList.toggle("active", row.dataset.path === path));
     document.getElementById("report-pdf-frame").innerHTML =
       `<iframe src="${ANALYSIS_ORIGIN}/report-file?path=${encodeURIComponent(path)}" title="리포트 원문"></iframe>`;
+    renderReportChat();  // 리포트 AI 요약 패널을 이 리포트 대화로
     const hEl = document.getElementById("report-highlights");
     hEl.innerHTML = '<div class="analysis-loading">핵심 수치 추출 중… (처음 여는 리포트는 10~20초 소요, 이후 캐시로 즉시)</div>';
     try {
@@ -3402,6 +3427,107 @@
   }
 
   loadReportsList();
+
+  // ---- 🤖 리포트 AI 요약·질문 (2026-12-16) — POST /report-chat(비동기 작업 + /chat-job 폴링, 종목 채팅과 같은 방식).
+  // 서버가 PDF 본문을 실제로 읽어 프롬프트에 붙이고, 고른 AI가 실패하면 다른 AI가 대신 답한다.
+  const RC_LS = "reportChat.v1", RC_LS_PROV = "reportChat.provider", RC_LS_PENDING = "reportChat.pending", RC_MAX_MSGS = 40, RC_MAX_REPORTS = 40;
+  const RC_LABEL = { codex: "Codex (ChatGPT)", gemini: "Gemini", claude: "Claude" };
+  const RC_CHIPS = [
+    ["3줄 요약", "이 리포트를 3줄로 요약해줘. 마지막 줄엔 투자의견·목표주가를 적어줘(리포트에 있으면)."],
+    ["상세 요약", "이 리포트를 섹션별로 요약해줘: 결론(투자의견·목표주가) → 핵심 근거 → 실적 추정·변경 내용 → 리스크 순서로."],
+    ["투자포인트", "애널리스트가 제시한 핵심 투자포인트를 중요한 순서대로 근거 숫자와 함께 정리해줘."],
+    ["실적 추정 표", "리포트의 실적 추정치(매출·영업이익·순이익·EPS 등)를 연도별 표로 정리하고, 이전 추정 대비 바뀐 게 있으면 짚어줘."],
+    ["리스크", "리포트에 언급된 리스크나 하방 요인을 정리해줘. 리포트가 명시하지 않은 리스크는 '(AI 의견)'으로 구분해서 덧붙여줘."],
+    ["쉽게 설명", "주식 초보도 이해할 수 있게 전문용어 없이 이 리포트가 하는 말을 풀어서 설명해줘."],
+  ];
+  let rcStore = {};
+  try { rcStore = JSON.parse(localStorage.getItem(RC_LS) || "{}") || {}; } catch { rcStore = {}; }
+  let rcProvider = localStorage.getItem(RC_LS_PROV) || "codex";
+  if (!RC_LABEL[rcProvider]) rcProvider = "codex";
+  let rcBusy = null;  // 답변 기다리는 리포트 path
+  const rcLog = document.getElementById("rc-log"), rcInput = document.getElementById("rc-input"), rcSend = document.getElementById("rc-send");
+  const rcMd = text => {
+    let h = escapeHtml(text);
+    h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    h = h.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+    return h.replace(/^#{1,4}\s+(.+)$/gm, "<b>$1</b>");
+  };
+  function rcSave(){
+    const keys = Object.keys(rcStore).sort((a, b) => (rcStore[b].at || 0) - (rcStore[a].at || 0));
+    keys.slice(RC_MAX_REPORTS).forEach(k => delete rcStore[k]);
+    try { localStorage.setItem(RC_LS, JSON.stringify(rcStore)); } catch {}
+  }
+  function rcReportTitle(path){
+    const r = allReports.find(x => x.path === path);
+    return r ? `${r.label} · ${r.broker} · ${r.date || "날짜 미상"}` : path;
+  }
+  function renderReportChat(){
+    const path = selectedReportPath;
+    document.getElementById("report-ai").hidden = !path;
+    if (!path) return;
+    document.getElementById("rc-title").textContent = rcReportTitle(path);
+    document.querySelectorAll("#rc-providers .stock-btn").forEach(b => {
+      const on = b.dataset.provider === rcProvider;
+      b.classList.toggle("active", on); b.setAttribute("aria-checked", on);
+    });
+    document.getElementById("rc-chips").innerHTML = RC_CHIPS.map(c =>
+      `<button type="button" data-q="${escapeHtml(c[1])}"${rcBusy ? " disabled" : ""}>${escapeHtml(c[0])}</button>`).join("");
+    const msgs = (rcStore[path]?.msgs) || [], busyHere = rcBusy === path;
+    rcLog.innerHTML = msgs.length || busyHere ? msgs.map(m => m.role === "user"
+        ? `<div class="aic-msg user">${escapeHtml(m.text)}</div>`
+        : `<div class="aic-msg ai${m.error ? " err" : ""}"><span class="aic-who">${escapeHtml(RC_LABEL[m.provider] || "AI")}${m.fallbackFrom ? ` (${escapeHtml(RC_LABEL[m.fallbackFrom] || m.fallbackFrom)} 실패 → 대신 답변)` : ""}${m.secs ? ` · ${m.secs}초` : ""}</span>${rcMd(m.text)}${m.sources ? `<span class="sc-src">근거: ${escapeHtml(m.sources.join(" · ") || "없음")}</span>` : ""}</div>`).join("")
+        + (busyHere ? `<div class="aic-msg ai"><span class="aic-who">${escapeHtml(RC_LABEL[rcProvider])}</span>리포트 읽고 요약 중… (처음 여는 리포트는 1~2분)</div>` : "")
+      : '<div class="panel-empty">위 버튼으로 바로 요약받거나 직접 질문을 입력하세요</div>';
+    rcLog.scrollTop = rcLog.scrollHeight;
+    rcSend.disabled = !!rcBusy;
+    rcSend.textContent = rcBusy ? (busyHere ? "답변 기다리는 중…" : "다른 리포트 답변 대기 중…") : "보내기";
+  }
+  async function sendReportChat(text){
+    const path = selectedReportPath;
+    text = (text ?? rcInput.value).trim();
+    if (!text || !path || rcBusy) return;
+    const entry = rcStore[path] || (rcStore[path] = { msgs: [] });
+    entry.msgs.push({ role: "user", text }); entry.at = Date.now();
+    if (text === rcInput.value.trim()) rcInput.value = "";
+    const pending = { job: window.newChatJobId(), path, provider: rcProvider, started: Date.now() };
+    localStorage.setItem(RC_LS_PENDING, JSON.stringify(pending));
+    await rcWait(pending, { provider: rcProvider, web: document.getElementById("rc-web").checked, path,
+      messages: entry.msgs.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, text: m.text })) });
+  }
+  async function rcWait(pending, payload){  // payload가 null이면 새로고침 전에 띄운 작업을 이어받는다
+    const entry = rcStore[pending.path] || (rcStore[pending.path] = { msgs: [] });
+    rcBusy = pending.path; rcSave(); renderReportChat();
+    try {
+      const data = await window.runChatJob("/report-chat", payload, pending.job);
+      entry.msgs.push({ role: "ai", provider: data.provider, fallbackFrom: data.provider !== pending.provider ? pending.provider : undefined,
+                        text: data.answer, secs: Math.round((Date.now() - pending.started) / 1000), sources: data.sources || [] });
+    } catch (e) {
+      entry.msgs.push({ role: "ai", provider: pending.provider, text: e.message, error: true });
+    } finally {
+      localStorage.removeItem(RC_LS_PENDING);
+      entry.msgs = entry.msgs.slice(-RC_MAX_MSGS); entry.at = Date.now();
+      rcBusy = null; rcSave(); renderReportChat();
+    }
+  }
+  document.querySelectorAll("#rc-providers .stock-btn").forEach(b => b.addEventListener("click", () => {
+    rcProvider = b.dataset.provider; localStorage.setItem(RC_LS_PROV, rcProvider); renderReportChat();
+  }));
+  document.getElementById("rc-chips").addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-q]"); if (b) sendReportChat(b.dataset.q);
+  });
+  rcSend.addEventListener("click", () => sendReportChat());
+  rcInput.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); sendReportChat(); }
+  });
+  document.getElementById("rc-clear").addEventListener("click", () => {
+    if (!selectedReportPath || rcBusy) return; delete rcStore[selectedReportPath]; rcSave(); renderReportChat();
+  });
+  (function resumeReportChat(){
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(RC_LS_PENDING) || "null"); } catch {}
+    if (p && p.job && p.path && Date.now() - p.started < 8 * 60 * 1000) rcWait(p, null);
+    else localStorage.removeItem(RC_LS_PENDING);
+  })();
 
   // ---- 📰 오늘의 주요뉴스 (대시보드 탭) — office_analysis_server.py의 /news-digest.
   // stock-dashboard(Streamlit)의 "오늘의 주요뉴스"를 부서현황판에 통합하는 마지막 단계(2026-09-23).
