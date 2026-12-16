@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T10:14:11",
+  "updated_at": "2026-12-16T10:19:14",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-16T10:13:13",
+      "since": "2026-12-16T10:19:04",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -64,9 +64,9 @@
       "emoji": "🔍",
       "room": "research",
       "automated": true,
-      "status": "done",
-      "since": "2026-12-16T09:36:12",
-      "last_action": "작업 완료"
+      "status": "working",
+      "since": "2026-12-16T10:19:04",
+      "last_action": "작업 중"
     },
     "juno": {
       "name": "주노",
@@ -75,9 +75,9 @@
       "emoji": "🏛️",
       "room": "research",
       "automated": true,
-      "status": "working",
-      "since": "2026-12-16T10:13:13",
-      "last_action": "작업 중"
+      "status": "done",
+      "since": "2026-12-16T10:19:04",
+      "last_action": "작업 완료"
     },
     "chip": {
       "name": "칩",
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-16T10:14:11",
+      "since": "2026-12-16T10:19:14",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-16T10:14:11",
+      "since": "2026-12-16T10:19:14",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-16T10:14:11",
+      "since": "2026-12-16T10:19:14",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -241,35 +241,11 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-16T09:18:33",
+      "since": "2026-12-16T10:18:48",
       "last_action": "작업 완료"
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-16T09:00:07",
-      "employee": "scout",
-      "name": "스카우트",
-      "role": "뉴스·공시·리포트 수집",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-16T09:00:07",
-      "employee": "milo",
-      "name": "마일로",
-      "role": "수급 데이터 운영",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-16T09:00:14",
-      "employee": "scout",
-      "name": "스카우트",
-      "role": "뉴스·공시·리포트 수집",
-      "status": "done",
-      "action": "작업 완료"
-    },
     {
       "time": "2026-12-16T09:00:14",
       "employee": "milo",
@@ -643,6 +619,30 @@
       "employee": "juno",
       "name": "주노",
       "role": "업종·특수종목 웹리서치 통합 담당",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-16T10:16:04",
+      "employee": "juno",
+      "name": "주노",
+      "role": "업종·특수종목 웹리서치 통합 담당",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-16T10:19:04",
+      "employee": "juno",
+      "name": "주노",
+      "role": "업종·특수종목 웹리서치 통합 담당",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-16T10:19:04",
+      "employee": "tam",
+      "name": "탐",
+      "role": "리서치 분석가",
       "status": "working",
       "action": "작업 중"
     }
