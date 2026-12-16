@@ -608,6 +608,14 @@
   /* 📄 리포트 탭 */
   .reports-layout{ display:grid; grid-template-columns:300px 1fr; gap:14px; align-items:start; }
   .reports-list{ max-height:800px; overflow-y:auto; background:var(--wall); border:1px solid var(--line); border-radius:10px; padding:6px; }
+  .reports-side{ display:flex; flex-direction:column; gap:8px; }
+  .reports-filter{ display:flex; flex-wrap:wrap; gap:5px; }
+  .reports-filter button{ background:none; border:1px solid var(--line); color:inherit; border-radius:999px; padding:4px 10px; font-size:11.5px; cursor:pointer; }
+  .reports-filter button.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .reports-filter button .cnt{ font-family:var(--mono); font-size:10px; opacity:.7; margin-left:3px; }
+  #reports-search{ width:100%; box-sizing:border-box; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:var(--wall); color:inherit; font-size:12.5px; }
+  .report-row .report-tag.held{ background:#3182f6; color:#fff; }
+  .report-row .report-tag.top{ background:rgba(49,130,246,.12); color:#3182f6; }
   .report-date-header{ font-family:var(--mono); font-size:10.5px; color:var(--muted); padding:10px 8px 4px; }
   .report-row{ display:flex; align-items:center; gap:6px; padding:8px; border-radius:8px; cursor:pointer; font-size:12.5px; }
   .report-row:hover{ background:var(--wall-3); }
@@ -1457,9 +1465,13 @@
 
   <div class="tab-panel" data-tab-panel="reports">
   <div class="strategy-panel-full">
-    <div class="dept-head"><h2>리포트</h2><span class="dept-desc">증권사 리포트 PDF — 스카우트가 매시간 자동 수집, 클릭하면 핵심 수치 추출 + 원문 표시</span></div>
+    <div class="dept-head"><h2>리포트</h2><span class="dept-desc">증권사 리포트 PDF — 스카우트가 매시간 시장 전체(종목·산업·시황·투자전략) 자동 수집, 클릭하면 핵심 수치·AI 요약 + 원문 표시</span></div>
     <div class="reports-layout">
-      <div class="reports-list" id="reports-list"><div class="panel-empty">불러오는 중…</div></div>
+      <div class="reports-side">
+        <div class="reports-filter" id="reports-filter" role="group" aria-label="리포트 종류"></div>
+        <input type="search" id="reports-search" placeholder="종목·업종·제목·증권사 검색" aria-label="리포트 검색">
+        <div class="reports-list" id="reports-list"><div class="panel-empty">불러오는 중…</div></div>
+      </div>
       <div class="reports-viewer">
         <div id="report-highlights"><div class="panel-empty">왼쪽에서 리포트를 선택해주세요</div></div>
         <div class="report-ai" id="report-ai" hidden>
@@ -3333,20 +3345,47 @@
     return groups;
   }
 
+  // 2026-12-16 — 시장 전체 수집으로 목록이 길어져 종류 필터·검색·보유 종목 상단 고정을 넣었다
+  const REPORT_KINDS = [["focus", "보유·관심"], ["all", "전체"], ["company", "종목"], ["industry", "산업"], ["market", "시황"], ["invest", "투자전략"]];
+  const REPORT_KIND_TAG = { industry: "산업", market: "시황", invest: "투자전략" };
+  let reportKind = localStorage.getItem("reports.kind") || "focus";
+  let reportQuery = "";
+
   function reportRowHTML(r){
-    const tag = r.industry ? `<span class="report-tag">산업</span>` : "";
+    const tag = r.held ? `<span class="report-tag held">보유</span>`
+      : r.top ? `<span class="report-tag top">상위20</span>`
+      : REPORT_KIND_TAG[r.kind] ? `<span class="report-tag">${REPORT_KIND_TAG[r.kind]}</span>` : "";
     const active = r.path === selectedReportPath ? " active" : "";
-    return `<div class="report-row${active}" data-path="${escapeHtml(r.path)}">
+    return `<div class="report-row${active}" data-path="${escapeHtml(r.path)}" title="${escapeHtml(r.label + " · " + r.broker)}">
       <span class="report-label">${escapeHtml(r.label)}</span>${tag}
       <span class="report-broker">${escapeHtml(r.broker)}</span>
     </div>`;
   }
 
+  const reportKindOf = r => r.kind || (r.industry ? "industry" : "company");
+  function reportMatchesKind(r, kind){
+    if (kind === "all") return true;
+    if (kind === "focus") return r.held || r.top;
+    return reportKindOf(r) === kind;
+  }
+
   function renderReportsList(){
     const el = document.getElementById("reports-list");
+    const filterEl = document.getElementById("reports-filter");
+    filterEl.innerHTML = REPORT_KINDS.map(([k, label]) =>
+      `<button type="button" data-kind="${k}" class="${k === reportKind ? "active" : ""}" aria-pressed="${k === reportKind}">${label}<span class="cnt">${allReports.filter(r => reportMatchesKind(r, k)).length}</span></button>`).join("");
     if (!allReports.length){ el.innerHTML = '<div class="panel-empty">수집된 리포트 없음</div>'; return; }
-    const groups = groupReportsByDate(allReports);
-    el.innerHTML = Object.keys(groups).map(date => `
+    const q = reportQuery.toLowerCase();
+    const shown = allReports.filter(r => reportMatchesKind(r, reportKind)
+      && (!q || `${r.label} ${r.broker}`.toLowerCase().includes(q)));
+    if (!shown.length){ el.innerHTML = '<div class="panel-empty">조건에 맞는 리포트 없음</div>'; return; }
+    // 보유 종목·보유 업종 최신 리포트는 맨 위에 고정(최근 14일), 그 아래 날짜별
+    const cutoff = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    const pinned = shown.filter(r => r.held && (r.date || "") >= cutoff);
+    const rest = shown.filter(r => !pinned.includes(r));
+    const groups = groupReportsByDate(rest);
+    el.innerHTML = (pinned.length ? `<div class="report-date-header">📌 보유 종목·업종 (최근 14일)</div>${pinned.map(reportRowHTML).join("")}` : "")
+      + Object.keys(groups).map(date => `
       <div class="report-date-header">${escapeHtml(date)}</div>
       ${groups[date].map(reportRowHTML).join("")}
     `).join("");
@@ -3354,6 +3393,15 @@
       row.addEventListener("click", () => selectReport(row.dataset.path));
     });
   }
+  document.getElementById("reports-filter").addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-kind]"); if (!b) return;
+    reportKind = b.dataset.kind; localStorage.setItem("reports.kind", reportKind); renderReportsList();
+  });
+  let reportSearchTimer = null;
+  document.getElementById("reports-search").addEventListener("input", ev => {
+    clearTimeout(reportSearchTimer);
+    reportSearchTimer = setTimeout(() => { reportQuery = ev.target.value.trim(); renderReportsList(); }, 150);
+  });
 
   async function loadReportsList(){
     try {
