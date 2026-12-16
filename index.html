@@ -3351,14 +3351,14 @@
   let reportKind = localStorage.getItem("reports.kind") || "focus";
   let reportQuery = "";
 
-  function reportRowHTML(r){
+  function reportRowHTML(r, showDate){
     const tag = r.held ? `<span class="report-tag held">보유</span>`
       : r.top ? `<span class="report-tag top">상위20</span>`
       : REPORT_KIND_TAG[r.kind] ? `<span class="report-tag">${REPORT_KIND_TAG[r.kind]}</span>` : "";
     const active = r.path === selectedReportPath ? " active" : "";
     return `<div class="report-row${active}" data-path="${escapeHtml(r.path)}" title="${escapeHtml(r.label + " · " + r.broker)}">
       <span class="report-label">${escapeHtml(r.label)}</span>${tag}
-      <span class="report-broker">${escapeHtml(r.broker)}</span>
+      <span class="report-broker">${escapeHtml(r.broker)}${showDate && r.date ? ` · ${escapeHtml(r.date.slice(5).replace("-", "/"))}` : ""}</span>
     </div>`;
   }
 
@@ -3384,7 +3384,7 @@
     const pinned = shown.filter(r => r.held && (r.date || "") >= cutoff);
     const rest = shown.filter(r => !pinned.includes(r));
     const groups = groupReportsByDate(rest);
-    el.innerHTML = (pinned.length ? `<div class="report-date-header">📌 보유 종목·업종 (최근 14일)</div>${pinned.map(reportRowHTML).join("")}` : "")
+    el.innerHTML = (pinned.length ? `<div class="report-date-header">📌 보유 종목·업종 (최근 14일)</div>${pinned.map(r => reportRowHTML(r, true)).join("")}` : "")
       + Object.keys(groups).map(date => `
       <div class="report-date-header">${escapeHtml(date)}</div>
       ${groups[date].map(reportRowHTML).join("")}
