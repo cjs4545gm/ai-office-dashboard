@@ -326,6 +326,10 @@
   .aic-msg.err{ border-color:var(--error); color:var(--error); }
   .aic-msg .aic-who{ display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-bottom:4px; white-space:normal; }
   .aic-msg a{ color:#8fc3ff; }
+  #aic-log .aic-msg{ position:relative; padding-right:30px; }
+  .aic-del{ position:absolute; top:5px; right:6px; width:20px; height:20px; line-height:18px; padding:0; border:none; border-radius:5px; background:rgba(0,0,0,.18); color:inherit; font-size:13px; cursor:pointer; opacity:0; transition:opacity .15s; }
+  #aic-log .aic-msg:hover .aic-del, .aic-del:focus-visible{ opacity:.85; }
+  @media (hover:none){ .aic-del{ opacity:.6; } }
   .aic-form{ max-width:860px; }
   .sc-providers,.rc-providers{ display:flex; gap:6px; flex-wrap:wrap; }
   .sc-current{ font-size:14px; font-weight:700; margin:0 0 10px; }
@@ -4184,9 +4188,10 @@
       return h;
     }
     function render(){
-      logEl.innerHTML = msgs.length ? msgs.map(m => m.role === "user"
-          ? `<div class="aic-msg user">${escapeHtml(m.text)}</div>`
-          : `<div class="aic-msg ai${m.error ? " err" : ""}"><span class="aic-who">${escapeHtml(LABEL[m.provider] || "AI")}${m.fallbackFrom ? ` (${escapeHtml(LABEL[m.fallbackFrom] || m.fallbackFrom)} 실패 → 대신 답변)` : ""}${m.secs ? ` · ${m.secs}초` : ""}</span>${md(m.text)}</div>`).join("")
+      const del = (i, q) => busy ? "" : `<button type="button" class="aic-del" data-i="${i}" title="${q ? "이 질문과 답변 지우기" : "이 답변 지우기"}" aria-label="${q ? "이 질문과 답변 지우기" : "이 답변 지우기"}">×</button>`;
+      logEl.innerHTML = msgs.length ? msgs.map((m, i) => m.role === "user"
+          ? `<div class="aic-msg user">${del(i, true)}${escapeHtml(m.text)}</div>`
+          : `<div class="aic-msg ai${m.error ? " err" : ""}">${del(i, false)}<span class="aic-who">${escapeHtml(LABEL[m.provider] || "AI")}${m.fallbackFrom ? ` (${escapeHtml(LABEL[m.fallbackFrom] || m.fallbackFrom)} 실패 → 대신 답변)` : ""}${m.secs ? ` · ${m.secs}초` : ""}</span>${md(m.text)}</div>`).join("")
         + (busy ? `<div class="aic-msg ai"><span class="aic-who">${escapeHtml(LABEL[provider])}</span>답변 작성 중…</div>` : "")
         : '<div class="panel-empty">위에서 AI를 고르고 질문을 보내보세요</div>';
       logEl.scrollTop = logEl.scrollHeight;
@@ -4232,6 +4237,17 @@
     });
     document.getElementById("aic-clear").addEventListener("click", () => {
       if (busy) return; msgs = []; save(); render();
+    });
+    // 메시지 하나씩 지우기 (2026-12-17): 질문의 ×는 바로 뒤 답변까지, 답변의 ×는 그 답변만 지운다
+    logEl.addEventListener("click", e => {
+      const b = e.target.closest(".aic-del");
+      if (!b || busy) return;
+      const i = Number(b.dataset.i);
+      if (!msgs[i]) return;
+      const n = msgs[i].role === "user" && msgs[i + 1] && msgs[i + 1].role !== "user" ? 2 : 1;
+      const top = logEl.scrollTop;
+      msgs.splice(i, n); save(); render();
+      logEl.scrollTop = top;
     });
     render();
     let pend = null;  // 답변 기다리던 중 새로고침했으면 같은 작업을 이어받는다
