@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T11:48:30",
+  "updated_at": "2026-12-19T11:53:32",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-19T11:10:08",
+      "since": "2026-12-19T11:53:09",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-19T11:48:30",
+      "since": "2026-12-19T11:53:32",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-19T11:48:30",
+      "since": "2026-12-19T11:53:32",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-19T11:48:30",
+      "since": "2026-12-19T11:53:32",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -241,21 +241,13 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-18T11:34:44",
+      "since": "2026-12-19T11:53:09",
       "last_action": "작업 완료"
     }
   },
   "activity_log": [
     {
       "time": "2026-12-19T08:19:23",
-      "employee": "oz",
-      "name": "오즈",
-      "role": "실행 자동화·예외 대응 총괄",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-19T08:19:23",
       "employee": "tam",
       "name": "탐",
       "role": "리서치 분석가",
@@ -645,6 +637,14 @@
       "role": "매수·매도 의견 통합",
       "status": "idle",
       "action": "대기"
+    },
+    {
+      "time": "2026-12-19T11:53:09",
+      "employee": "trend_bot",
+      "name": "트렌디",
+      "role": "미국 일봉 추세추종 모의 실행",
+      "status": "done",
+      "action": "작업 완료"
     }
   ],
   "strategy_room": {
@@ -664,22 +664,6 @@
       "next_release": "2027-01-13",
       "history": [
         {
-          "reference": "May",
-          "actual": 4.2
-        },
-        {
-          "reference": "Jun",
-          "actual": 3.5
-        },
-        {
-          "reference": "Jul",
-          "actual": 3.3
-        },
-        {
-          "reference": "Aug",
-          "actual": 3.4
-        },
-        {
           "reference": "Sep",
           "actual": 3.7
         },
@@ -689,7 +673,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 26
+      "days_until": 25
     },
     "ppi": {
       "label": "PPI(생산자물가)",
@@ -701,24 +685,8 @@
       "next_release": "2027-01-14",
       "history": [
         {
-          "reference": "Jun",
-          "actual": 5.6
-        },
-        {
-          "reference": "Jul",
-          "actual": 4.9
-        },
-        {
-          "reference": "Aug",
-          "actual": 5.5
-        },
-        {
-          "reference": "Sep",
-          "actual": 6.3
-        },
-        {
           "reference": "Oct",
-          "actual": 6.3
+          "actual": 6.5
         },
         {
           "reference": "Nov",
@@ -726,7 +694,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 27,
+      "days_until": 26,
       "status": "safe"
     }
   },
