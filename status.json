@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:23:12",
+  "updated_at": "2026-12-22T08:15:34",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-20T15:22:13",
+      "since": "2026-12-22T08:15:34",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -64,9 +64,9 @@
       "emoji": "🔍",
       "room": "research",
       "automated": true,
-      "status": "working",
-      "since": "2026-12-20T15:22:13",
-      "last_action": "작업 중"
+      "status": "interrupted",
+      "since": "2026-12-22T08:15:34",
+      "last_action": "중단됨"
     },
     "juno": {
       "name": "주노",
@@ -246,14 +246,6 @@
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-20T13:14:47",
-      "employee": "chip",
-      "name": "칩",
-      "role": "D램·낸드 현물가 분석",
-      "status": "working",
-      "action": "작업 중"
-    },
     {
       "time": "2026-12-20T13:14:50",
       "employee": "chip",
@@ -645,6 +637,14 @@
       "role": "리서치 분석가",
       "status": "working",
       "action": "작업 중"
+    },
+    {
+      "time": "2026-12-22T08:15:34",
+      "employee": "tam",
+      "name": "탐",
+      "role": "리서치 분석가",
+      "status": "interrupted",
+      "action": "중단됨"
     }
   ],
   "strategy_room": {
