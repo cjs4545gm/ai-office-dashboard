@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T11:05:03",
+  "updated_at": "2026-12-22T11:09:36",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -10,7 +10,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-22T10:05:12",
+      "since": "2026-12-22T11:05:10",
       "last_action": "작업 완료"
     },
     "bri": {
@@ -20,9 +20,9 @@
       "emoji": "☀️",
       "room": "research",
       "automated": true,
-      "status": "working",
-      "since": "2026-12-22T11:05:03",
-      "last_action": "작업 중"
+      "status": "done",
+      "since": "2026-12-22T11:05:10",
+      "last_action": "작업 완료"
     },
     "nix": {
       "name": "닉스",
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-22T11:05:03",
+      "since": "2026-12-22T11:05:10",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-22T11:04:33",
+      "since": "2026-12-22T11:09:36",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-22T11:04:33",
+      "since": "2026-12-22T11:09:36",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-22T11:04:33",
+      "since": "2026-12-22T11:09:36",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -246,30 +246,6 @@
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-22T09:13:26",
-      "employee": "jade",
-      "name": "제이드",
-      "role": "투자 리스크 승인 총괄",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-22T09:13:26",
-      "employee": "vera",
-      "name": "베라",
-      "role": "리서치 총괄·품질 검수",
-      "status": "done",
-      "action": "작업 완료"
-    },
-    {
-      "time": "2026-12-22T09:13:26",
-      "employee": "kai",
-      "name": "카이",
-      "role": "이상거래·급락 감지 · 수급이탈 원인 추적",
-      "status": "done",
-      "action": "작업 완료"
-    },
     {
       "time": "2026-12-22T09:13:26",
       "employee": "nova",
@@ -645,6 +621,30 @@
       "role": "데일리 시장 시그널 분석",
       "status": "working",
       "action": "작업 중"
+    },
+    {
+      "time": "2026-12-22T11:05:10",
+      "employee": "bri",
+      "name": "브리",
+      "role": "데일리 시장 시그널 분석",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-22T11:05:10",
+      "employee": "oz",
+      "name": "오즈",
+      "role": "실행 자동화·예외 대응 총괄",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-22T11:05:10",
+      "employee": "oz",
+      "name": "오즈",
+      "role": "실행 자동화·예외 대응 총괄",
+      "status": "done",
+      "action": "작업 완료"
     }
   ],
   "strategy_room": {
