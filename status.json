@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:23:04",
+  "updated_at": "2026-12-23T08:14:40",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-22T18:21:05",
+      "since": "2026-12-23T08:14:33",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -53,9 +53,9 @@
       "emoji": "🧠",
       "room": "research",
       "automated": true,
-      "status": "done",
-      "since": "2026-12-22T17:11:50",
-      "last_action": "작업 완료"
+      "status": "interrupted",
+      "since": "2026-12-23T08:14:33",
+      "last_action": "중단됨"
     },
     "tam": {
       "name": "탐",
@@ -64,9 +64,9 @@
       "emoji": "🔍",
       "room": "research",
       "automated": true,
-      "status": "working",
-      "since": "2026-12-22T18:17:14",
-      "last_action": "작업 중"
+      "status": "done",
+      "since": "2026-12-22T18:28:09",
+      "last_action": "작업 완료"
     },
     "juno": {
       "name": "주노",
@@ -141,9 +141,9 @@
       "emoji": "📉",
       "room": "portfolio",
       "automated": true,
-      "status": "done",
-      "since": "2026-12-22T17:11:50",
-      "last_action": "작업 완료"
+      "status": "interrupted",
+      "since": "2026-12-23T08:14:33",
+      "last_action": "중단됨"
     },
     "nova": {
       "name": "노바",
@@ -196,9 +196,9 @@
       "emoji": "📈",
       "room": "portfolio",
       "automated": true,
-      "status": "working",
-      "since": "2026-12-22T18:21:05",
-      "last_action": "작업 중"
+      "status": "done",
+      "since": "2026-12-22T18:28:09",
+      "last_action": "작업 완료"
     },
     "ivy": {
       "name": "아이비",
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-22T18:23:04",
+      "since": "2026-12-22T18:28:07",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-22T18:23:04",
+      "since": "2026-12-22T18:28:07",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-22T18:23:04",
+      "since": "2026-12-22T18:28:07",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -246,54 +246,6 @@
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-22T17:10:13",
-      "employee": "tam",
-      "name": "탐",
-      "role": "리서치 분석가",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-22T17:10:13",
-      "employee": "tam",
-      "name": "탐",
-      "role": "리서치 분석가",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-22T17:10:42",
-      "employee": "leo",
-      "name": "레오",
-      "role": "매수·매도 의견 통합",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-22T17:10:50",
-      "employee": "tam",
-      "name": "탐",
-      "role": "리서치 분석가",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-22T17:10:50",
-      "employee": "tam",
-      "name": "탐",
-      "role": "리서치 분석가",
-      "status": "working",
-      "action": "작업 중"
-    },
-    {
-      "time": "2026-12-22T17:11:11",
-      "employee": "leo",
-      "name": "레오",
-      "role": "매수·매도 의견 통합",
-      "status": "working",
-      "action": "작업 중"
-    },
     {
       "time": "2026-12-22T17:11:44",
       "employee": "tam",
@@ -645,6 +597,54 @@
       "role": "매수·매도 의견 통합",
       "status": "working",
       "action": "작업 중"
+    },
+    {
+      "time": "2026-12-22T18:28:09",
+      "employee": "tam",
+      "name": "탐",
+      "role": "리서치 분석가",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-22T18:28:09",
+      "employee": "leo",
+      "name": "레오",
+      "role": "매수·매도 의견 통합",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-22T18:28:09",
+      "employee": "vera",
+      "name": "베라",
+      "role": "리서치 총괄·품질 검수",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-22T18:28:09",
+      "employee": "kai",
+      "name": "카이",
+      "role": "이상거래·급락 감지 · 수급이탈 원인 추적",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-23T08:14:33",
+      "employee": "vera",
+      "name": "베라",
+      "role": "리서치 총괄·품질 검수",
+      "status": "interrupted",
+      "action": "중단됨"
+    },
+    {
+      "time": "2026-12-23T08:14:33",
+      "employee": "kai",
+      "name": "카이",
+      "role": "이상거래·급락 감지 · 수급이탈 원인 추적",
+      "status": "interrupted",
+      "action": "중단됨"
     }
   ],
   "strategy_room": {
@@ -689,7 +689,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 22
+      "days_until": 21
     },
     "ppi": {
       "label": "PPI(생산자물가)",
@@ -726,7 +726,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 23,
+      "days_until": 22,
       "status": "safe"
     }
   },
