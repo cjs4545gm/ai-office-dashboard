@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:03:05",
+  "updated_at": "2026-12-26T16:07:49",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -10,7 +10,7 @@
       "room": "performance",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-25T17:05:05",
+      "since": "2026-12-26T16:05:06",
       "last_action": "대기"
     },
     "bri": {
@@ -21,7 +21,7 @@
       "room": "research",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-25T17:05:05",
+      "since": "2026-12-26T16:05:06",
       "last_action": "대기"
     },
     "nix": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-26T16:03:05",
+      "since": "2026-12-26T16:05:06",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-25T18:31:29",
+      "since": "2026-12-26T16:07:49",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-25T18:31:29",
+      "since": "2026-12-26T16:07:49",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-25T18:31:29",
+      "since": "2026-12-26T16:07:49",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -241,29 +241,13 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-25T18:16:25",
+      "since": "2026-12-26T16:03:06",
       "last_action": "작업 완료"
     }
   },
   "activity_log": [
     {
       "time": "2026-12-25T11:15:46",
-      "employee": "tam",
-      "name": "탐",
-      "role": "리서치 분석가",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T11:15:46",
-      "employee": "juno",
-      "name": "주노",
-      "role": "업종·특수종목 웹리서치 통합 담당",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T11:15:46",
       "employee": "vera",
       "name": "베라",
       "role": "리서치 총괄·품질 검수",
@@ -643,6 +627,22 @@
       "employee": "chip",
       "name": "칩",
       "role": "D램·낸드 현물가 분석",
+      "status": "idle",
+      "action": "대기"
+    },
+    {
+      "time": "2026-12-26T16:05:06",
+      "employee": "bri",
+      "name": "브리",
+      "role": "데일리 시장 시그널 분석",
+      "status": "idle",
+      "action": "대기"
+    },
+    {
+      "time": "2026-12-26T16:05:06",
+      "employee": "oz",
+      "name": "오즈",
+      "role": "실행 자동화·예외 대응 총괄",
       "status": "idle",
       "action": "대기"
     }
