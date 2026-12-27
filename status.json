@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:08:12",
+  "updated_at": "2026-12-27T14:25:25",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-26T16:10:01",
+      "since": "2026-12-27T14:08:39",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -42,9 +42,9 @@
       "emoji": "📅",
       "room": "info",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-26T16:03:05",
-      "last_action": "대기"
+      "status": "done",
+      "since": "2026-12-27T14:08:39",
+      "last_action": "작업 완료"
     },
     "vera": {
       "name": "베라",
@@ -86,9 +86,9 @@
       "emoji": "🧪",
       "room": "research",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-26T16:03:05",
-      "last_action": "대기"
+      "status": "done",
+      "since": "2026-12-27T14:08:37",
+      "last_action": "작업 완료"
     },
     "hank": {
       "name": "행크",
@@ -97,9 +97,9 @@
       "emoji": "🗄️",
       "room": "info",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-26T16:03:05",
-      "last_action": "대기"
+      "status": "done",
+      "since": "2026-12-27T14:08:39",
+      "last_action": "작업 완료"
     },
     "scout": {
       "name": "스카우트",
@@ -108,9 +108,9 @@
       "emoji": "📡",
       "room": "info",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-26T16:03:05",
-      "last_action": "대기"
+      "status": "done",
+      "since": "2026-12-27T14:08:34",
+      "last_action": "작업 완료"
     },
     "milo": {
       "name": "마일로",
@@ -119,9 +119,9 @@
       "emoji": "📊",
       "room": "info",
       "automated": true,
-      "status": "idle",
-      "since": "2026-12-26T16:03:05",
-      "last_action": "대기"
+      "status": "done",
+      "since": "2026-12-27T14:08:34",
+      "last_action": "작업 완료"
     },
     "jade": {
       "name": "제이드",
@@ -241,108 +241,12 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-26T16:03:06",
+      "since": "2026-12-27T14:08:22",
       "last_action": "작업 완료"
     }
   },
   "activity_log": [
     {
-      "time": "2026-12-25T15:54:07",
-      "employee": "hank",
-      "name": "행크",
-      "role": "시장 데이터 품질 총괄",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T15:54:07",
-      "employee": "callie",
-      "name": "캘리",
-      "role": "시장 이벤트·공시 일정 관리",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T15:54:07",
-      "employee": "chip",
-      "name": "칩",
-      "role": "D램·낸드 현물가 분석",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:00:05",
-      "employee": "scout",
-      "name": "스카우트",
-      "role": "뉴스·공시·리포트 수집",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:00:05",
-      "employee": "milo",
-      "name": "마일로",
-      "role": "수급 데이터 운영",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:00:05",
-      "employee": "hank",
-      "name": "행크",
-      "role": "시장 데이터 품질 총괄",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:00:05",
-      "employee": "callie",
-      "name": "캘리",
-      "role": "시장 이벤트·공시 일정 관리",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:00:05",
-      "employee": "chip",
-      "name": "칩",
-      "role": "D램·낸드 현물가 분석",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:05:06",
-      "employee": "bri",
-      "name": "브리",
-      "role": "데일리 시장 시그널 분석",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:05:06",
-      "employee": "oz",
-      "name": "오즈",
-      "role": "실행 자동화·예외 대응 총괄",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:10:08",
-      "employee": "tam",
-      "name": "탐",
-      "role": "리서치 분석가",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
-      "time": "2026-12-25T16:10:08",
-      "employee": "juno",
-      "name": "주노",
-      "role": "업종·특수종목 웹리서치 통합 담당",
-      "status": "idle",
-      "action": "대기"
-    },
-    {
       "time": "2026-12-25T16:10:08",
       "employee": "vera",
       "name": "베라",
@@ -645,6 +549,102 @@
       "role": "매수·매도 의견 통합",
       "status": "idle",
       "action": "대기"
+    },
+    {
+      "time": "2026-12-27T14:08:30",
+      "employee": "scout",
+      "name": "스카우트",
+      "role": "뉴스·공시·리포트 수집",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-27T14:08:30",
+      "employee": "milo",
+      "name": "마일로",
+      "role": "수급 데이터 운영",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-27T14:08:34",
+      "employee": "scout",
+      "name": "스카우트",
+      "role": "뉴스·공시·리포트 수집",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-27T14:08:34",
+      "employee": "milo",
+      "name": "마일로",
+      "role": "수급 데이터 운영",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-27T14:08:34",
+      "employee": "chip",
+      "name": "칩",
+      "role": "D램·낸드 현물가 분석",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-27T14:08:37",
+      "employee": "chip",
+      "name": "칩",
+      "role": "D램·낸드 현물가 분석",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-27T14:08:37",
+      "employee": "callie",
+      "name": "캘리",
+      "role": "시장 이벤트·공시 일정 관리",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-27T14:08:39",
+      "employee": "callie",
+      "name": "캘리",
+      "role": "시장 이벤트·공시 일정 관리",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-27T14:08:39",
+      "employee": "hank",
+      "name": "행크",
+      "role": "시장 데이터 품질 총괄",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-27T14:08:39",
+      "employee": "hank",
+      "name": "행크",
+      "role": "시장 데이터 품질 총괄",
+      "status": "done",
+      "action": "작업 완료"
+    },
+    {
+      "time": "2026-12-27T14:08:39",
+      "employee": "callie",
+      "name": "캘리",
+      "role": "시장 이벤트·공시 일정 관리",
+      "status": "working",
+      "action": "작업 중"
+    },
+    {
+      "time": "2026-12-27T14:08:39",
+      "employee": "callie",
+      "name": "캘리",
+      "role": "시장 이벤트·공시 일정 관리",
+      "status": "done",
+      "action": "작업 완료"
     }
   ],
   "strategy_room": {
@@ -731,7 +731,7 @@
     }
   },
   "fomc_calendar": {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "fomc_date": "2027-01-27",
     "raw": "federalreserve.gov 공식 캘린더 파싱 (https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)",
     "suspicious": false
