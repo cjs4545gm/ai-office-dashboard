@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:17:53",
+  "updated_at": "2026-12-27T14:08:12",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -689,7 +689,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 18
+      "days_until": 17
     },
     "ppi": {
       "label": "PPI(생산자물가)",
@@ -726,7 +726,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 19,
+      "days_until": 18,
       "status": "safe"
     }
   },
