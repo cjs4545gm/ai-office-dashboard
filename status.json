@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:30:39",
+  "updated_at": "2026-12-28T12:33:56",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-27T14:30:39",
+      "since": "2026-12-27T14:35:42",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-27T14:30:39",
+      "since": "2026-12-27T14:35:42",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-27T14:30:39",
+      "since": "2026-12-27T14:35:42",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -689,7 +689,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 17
+      "days_until": 16
     },
     "ppi": {
       "label": "PPI(생산자물가)",
@@ -726,7 +726,7 @@
         }
       ],
       "phase": "countdown",
-      "days_until": 18,
+      "days_until": 17,
       "status": "safe"
     }
   },
