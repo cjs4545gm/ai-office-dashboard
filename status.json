@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T13:29:16",
+  "updated_at": "2027-01-01T13:33:53",
   "public_redacted": true,
   "employees": {
     "oz": {
@@ -32,7 +32,7 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2027-01-01T13:29:15",
+      "since": "2027-01-01T13:29:27",
       "last_action": "작업 완료"
     },
     "callie": {
@@ -208,7 +208,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-31T14:52:07",
+      "since": "2027-01-01T13:33:53",
       "last_action": "대기"
     },
     "max": {
@@ -219,7 +219,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-31T14:52:07",
+      "since": "2027-01-01T13:33:53",
       "last_action": "대기"
     },
     "rina": {
@@ -230,7 +230,7 @@
       "room": "portfolio",
       "automated": true,
       "status": "idle",
-      "since": "2026-12-31T14:52:07",
+      "since": "2027-01-01T13:33:53",
       "last_action": "대기"
     },
     "trend_bot": {
@@ -241,19 +241,11 @@
       "room": "performance",
       "automated": true,
       "status": "done",
-      "since": "2026-12-31T14:25:57",
+      "since": "2027-01-01T13:29:27",
       "last_action": "작업 완료"
     }
   },
   "activity_log": [
-    {
-      "time": "2026-12-29T11:00:12",
-      "employee": "scout",
-      "name": "스카우트",
-      "role": "뉴스·공시·리포트 수집",
-      "status": "done",
-      "action": "작업 완료"
-    },
     {
       "time": "2026-12-29T11:00:12",
       "employee": "milo",
@@ -645,6 +637,14 @@
       "role": "D램·낸드 현물가 분석",
       "status": "idle",
       "action": "대기"
+    },
+    {
+      "time": "2027-01-01T13:29:27",
+      "employee": "trend_bot",
+      "name": "트렌디",
+      "role": "미국 일봉 추세추종 모의 실행",
+      "status": "done",
+      "action": "작업 완료"
     }
   ],
   "strategy_room": {
